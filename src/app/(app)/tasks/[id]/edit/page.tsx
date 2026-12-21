@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { TaskForm } from "@/components/tasks/TaskForm";
+import { Card } from "@/components/ui/Card";
+import { ConfirmActionForm } from "@/components/ui/ConfirmActionForm";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { deleteTaskAction, updateTaskAction } from "@/lib/actions/tasks";
+import { requireUser } from "@/lib/auth";
+import { getDictionary, getLocale } from "@/lib/i18n";
+import type { Profile, Task } from "@/lib/types";
+import { isValidUuid } from "@/lib/validation";
+
+export default async function EditTaskPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { supabase, profile } = await requireUser();
+  const t = getDictionary(await getLocale());
+  const { id } = await params;
+  const isAdmin = profile.role === "admin";
+
+  if (!isValidUuid(id)) notFound();
+
+  const { data: taskData } = await supabase
+    .from("tasks")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (!taskData) notFound();
+
+  const { data } = isAdmin
+    ? await supabase
+        .from("profiles")
+        .select("id, full_name, email")
+        .eq("is_active", true)
+        .order("full_name", { ascending: true })
+    : { data: [] };
+
+  return (
+    <>
+      <PageHeader
+        title={t.tasks.editTitle}
+        actions={
+          <Link href="/tasks" className="text-sm text-primary hover:underline">
+            {t.tasks.backToList}
+          </Link>
+        }
+      />
+      <Card className="max-w-3xl">
+        <TaskForm
+          action={updateTaskAction}
+          dictionary={t}
+          submitLabel={t.common.save}
+          managers={(data ?? []) as Pick<Profile, "id" | "full_name" | "email">[]}
+          isAdmin={isAdmin}
+          currentUserName={profile.full_name || profile.email}
+          task={taskData as Task}
+        />
+        <div className="mt-6 border-t border-border pt-4">
+          <ConfirmActionForm
+            action={deleteTaskAction}
+            confirmMessage={t.tasks.deleteConfirm}
+            submitLabel={t.common.delete}
+            pendingLabel={t.common.loading}
+            className="space-y-2"
+          >
+            <input type="hidden" name="id" value={taskData.id} />
+          </ConfirmActionForm>
+        </div>
+      </Card>
+    </>
+  );
+}

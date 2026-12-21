@@ -1,0 +1,125 @@
+import { ActionForm } from "@/components/ui/ActionForm";
+import { Badge } from "@/components/ui/Badge";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Select } from "@/components/ui/Select";
+import { StatCard } from "@/components/ui/StatCard";
+import { toggleUserActiveAction, updateUserRoleAction } from "@/lib/actions/admin";
+import { requireAdmin } from "@/lib/auth";
+import { formatDate } from "@/lib/format";
+import { getDictionary, getLocale } from "@/lib/i18n";
+import type { Profile } from "@/lib/types";
+
+export default async function AdminUsersPage() {
+  const { supabase, user } = await requireAdmin();
+  const locale = await getLocale();
+  const t = getDictionary(locale);
+
+  const [profilesResult, customersResult, dealsResult, tasksResult] = await Promise.all([
+    supabase.from("profiles").select("*").order("created_at", { ascending: true }),
+    supabase
+      .from("customers")
+      .select("id", { count: "exact", head: true })
+      .is("deleted_at", null),
+    supabase.from("deals").select("id", { count: "exact", head: true }),
+    supabase.from("tasks").select("id", { count: "exact", head: true }),
+  ]);
+
+  const users = (profilesResult.data ?? []) as Profile[];
+
+  return (
+    <>
+      <PageHeader title={t.admin.title} description={t.admin.description} />
+
+      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        <StatCard label={t.admin.totalCustomers} value={customersResult.count ?? 0} />
+        <StatCard label={t.admin.totalDeals} value={dealsResult.count ?? 0} />
+        <StatCard label={t.admin.totalTasks} value={tasksResult.count ?? 0} />
+      </div>
+
+      <div className="rounded-lg border border-border bg-surface p-4 shadow-sm">
+        <h2 className="mb-4 font-semibold text-foreground">{t.admin.users}</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-border bg-background text-xs uppercase text-muted">
+              <tr>
+                <th className="px-3 py-3 font-medium">{t.admin.user}</th>
+                <th className="px-3 py-3 font-medium">{t.admin.email}</th>
+                <th className="px-3 py-3 font-medium">{t.admin.role}</th>
+                <th className="px-3 py-3 font-medium">{t.admin.status}</th>
+                <th className="px-3 py-3 font-medium">{t.common.createdAt}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {users.map((item) => {
+                const isSelf = item.id === user.id;
+                return (
+                  <tr key={item.id} className="align-top">
+                    <td className="px-3 py-3 font-medium">
+                      {item.full_name || "—"}
+                      {isSelf && (
+                        <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
+                          {t.admin.user}
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-3 py-3 text-muted">{item.email}</td>
+                    <td className="px-3 py-3">
+                      {isSelf ? (
+                        <Badge tone="purple">
+                          {item.role === "admin" ? t.admin.roleAdmin : t.admin.roleManager}
+                        </Badge>
+                      ) : (
+                        <ActionForm
+                          action={updateUserRoleAction}
+                          submitLabel={t.common.save}
+                          pendingLabel={t.common.saving}
+                          submitClassName="px-2.5 py-1 text-xs"
+                          className="flex flex-wrap items-start gap-2"
+                        >
+                          <input type="hidden" name="userId" value={item.id} />
+                          <div className="w-36">
+                            <Select name="role" defaultValue={item.role} aria-label={t.admin.role}>
+                              <option value="admin">{t.admin.roleAdmin}</option>
+                              <option value="manager">{t.admin.roleManager}</option>
+                            </Select>
+                          </div>
+                        </ActionForm>
+                      )}
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="space-y-2">
+                        <Badge tone={item.is_active ? "success" : "danger"}>
+                          {item.is_active ? t.admin.active : t.admin.inactive}
+                        </Badge>
+                        {!isSelf && (
+                          <ActionForm
+                            action={toggleUserActiveAction}
+                            submitLabel={item.is_active ? t.admin.deactivate : t.admin.activate}
+                            pendingLabel={t.common.saving}
+                            submitVariant={item.is_active ? "danger" : "secondary"}
+                            submitClassName="px-2.5 py-1 text-xs"
+                            className="space-y-1"
+                          >
+                            <input type="hidden" name="userId" value={item.id} />
+                            <input
+                              type="hidden"
+                              name="isActive"
+                              value={item.is_active ? "false" : "true"}
+                            />
+                          </ActionForm>
+                        )}
+                      </div>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-muted">
+                      {formatDate(item.created_at, locale)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  );
+}
