@@ -163,4 +163,4 @@ All mutations in `src/lib/actions/*`:
 - Optional Module 8 items (Excel export, Telegram, dark/light theme, activity log) are not implemented.
 - Date/time values from `datetime-local` are parsed and formatted in the server timezone, so overdue timing is timezone-dependent; display remains consistent with the entered wall-clock time.
 - `LocaleSwitcher` changes the cookie for the current browser; persisting the locale to the profile happens only from Settings.
-- Cloud Supabase end-to-end testing has not run because the migration was not applied in this environment. See `docs/TESTING.md`.
+- Authenticated cloud end-to-end testing is pending a manual login smoke test with the account owner's credentials. Schema, RLS, triggers, production routing, and hosting are verified. See `docs/TESTING.md`.

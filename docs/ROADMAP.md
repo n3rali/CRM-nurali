@@ -1,11 +1,11 @@
 # CRM Management System — полный план работ (Roadmap)
 
-**Статус на:** 21.12.2026 — реализация завершена, облачная миграция ожидает ручного применения  
+**Статус на:** 21.12.2026 — реализация завершена, развёрнуто на Vercel  
 **Стек:** Next.js 16.5.3 + React 19 + TypeScript + Tailwind CSS 4 + Supabase (PostgreSQL, Auth) + Vercel  
 **Роли:** `admin`, `manager`  
 **Языки:** `kk` (қазақша, по умолчанию) и `ru` (русский), централизованные словари  
 
-> **Актуальный статус:** проект реализован. Ниже — исходный учебный план (чекбоксы в разделах не обновлялись). Текущее состояние, инструкции по запуску и проверке — в [README](../README.md), [ARCHITECTURE](ARCHITECTURE.md), [DATABASE](DATABASE.md), [DEPLOYMENT](DEPLOYMENT.md), [TESTING](TESTING.md) и [DEFENSE](DEFENSE.md).
+> **Актуальный статус:** проект реализован и развёрнут: https://crm-nurali.vercel.app. Миграция применена в облачном Supabase, первый администратор создан, Auth URL настроены. Ниже — исходный учебный план (чекбоксы в разделах не обновлялись). Текущее состояние — в [README](../README.md), [ARCHITECTURE](ARCHITECTURE.md), [DATABASE](DATABASE.md), [DEPLOYMENT](DEPLOYMENT.md), [TESTING](TESTING.md) и [DEFENSE](DEFENSE.md).
 
 ---
 
@@ -17,19 +17,19 @@
 | 2. Архитектура | ✅ Готово | Таблицы, связи, RLS, потоки данных реализованы |
 | 3. Настройка проекта | ✅ Готово | Next.js, TypeScript, Tailwind, Supabase SDK, `.env.local`, Git, GitHub |
 | 4. UI/UX | ✅ Готово | Токены, шрифты, i18n, UI-компоненты, оболочка, все страницы и формы, загрузка/ошибки/404, адаптивность; тёмная тема отложена как необязательная |
-| 5. База данных | 🟡 SQL готов | Миграция `supabase/migrations/20261221000001_init_schema.sql` написана и проверена локально (33 проверки в embedded PostgreSQL); **осталось применить её в Supabase SQL Editor** |
+| 5. База данных | ✅ Готово | Миграция `supabase/migrations/20261221000001_init_schema.sql` проверена локально (33 проверки в embedded PostgreSQL) и применена в облачном Supabase: 5 таблиц, RLS, 18 политик, 8 триггеров |
 | 6. Backend | ✅ Готово | Supabase-клиенты, Auth, Server Actions CRUD, проверки ролей, ошибки, RLS |
 | 7. Frontend-интеграция | ✅ Готово | Реальные данные, Kanban, задачи, аналитика, админка, настройки |
 | 8. Доп. функции | ⏸ Отложено | Excel, Telegram, тёмная тема, журнал активности — необязательные модули |
-| 9. Тестирование | 🟡 Частично | `npm run lint`, `npm run build`, smoke-тесты маршрутов и 33 SQL-проверки пройдены; E2E на облачной БД — после применения миграции |
-| 10. Деплой | 🟡 Ожидает | Код готов к Vercel; деплой и production smoke-test выполняет пользователь |
+| 9. Тестирование | 🟡 Частично | `npm run lint`, `npm run build`, smoke-тесты продакшена и 33 SQL-проверки пройдены; аутентифицированный E2E — вручную под логином владельца |
+| 10. Деплой | ✅ Готово | Vercel `crm-nurali` + Supabase `njyecmalqoejorzccvxr`: https://crm-nurali.vercel.app; GitHub `main` auto-deploy, Auth URL настроены |
 | 11. Документация и защита | ✅ Готово | README, docs/ (архитектура, БД, деплой, тестирование, защита); презентация и скриншоты — на усмотрение студента |
 
 ### Важные замечания по текущему состоянию
 
-- `.env.local` заполнен: URL имеет корректную форму `https://*.supabase.co`, ключ — `sb_publishable_*`.
-- Миграция лежит в `supabase/migrations/20261221000001_init_schema.sql`; в облачном проекте таблица `public.profiles` пока не найдена (`PGRST205`), поэтому SQL нужно выполнить в Supabase Dashboard → SQL Editor.
-- Первого администратора нужно назначить SQL-запросом из README после применения миграции.
+- `.env.local` заполнен; переменные также заданы в Vercel для Production, Preview и Development.
+- Миграция применена в облачный проект `njyecmalqoejorzccvxr`; REST с publishable-ключом без сессии возвращает `401` для `profiles` (ожидаемо).
+- Первый администратор создан: `nuraliazamatuly90@gmail.com` (профиль backfill + роль `admin`, активен).
 - Язык по умолчанию — `kk`; переключение на `ru` работает через cookie и настройки профиля.
 
 ---

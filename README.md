@@ -2,6 +2,8 @@
 
 Full-stack CRM for managing customers, sales deals, a Kanban pipeline, employee tasks, and performance analytics. Built for the CRM practical assignment with Next.js 16, React 19, TypeScript, Tailwind CSS 4, and Supabase (PostgreSQL + Auth).
 
+**Live production:** <https://crm-nurali.vercel.app>
+
 ## Features
 
 - **Auth & roles:** email/password sign-up, sign-in, sign-out, password recovery, session refresh in `src/proxy.ts`. New users get the `manager` role; only `admin` can open `/admin/users`.
@@ -58,7 +60,7 @@ supabase/migrations/20261221000001_init_schema.sql
 
 and click **Run**. The migration creates enums, five tables, indexes, triggers, helper functions, RLS policies, and grants. It is safe to re-run.
 
-> **Current status:** this migration has been validated locally against PostgreSQL (embedded PGlite), but it has **not yet been applied to the cloud Supabase project** used for development because only the publishable key was available. Until it is applied, Supabase REST returns `PGRST205` for `public.profiles` and database-backed pages cannot load.
+> **Current status:** migration already applied to the cloud Supabase project `njyecmalqoejorzccvxr` (5 tables, RLS enabled, 18 policies, 8 triggers). Vercel production deploys from GitHub `main`. The SQL Editor steps above are for recreating the schema in a new Supabase project.
 
 ### 2. Create the first administrator
 
@@ -78,6 +80,8 @@ on conflict (id) do update
 ```
 
 The upsert also backfills a profile for an auth user created before the migration was applied.
+
+> The live project already has its first admin: `nuraliazamatuly90@gmail.com` (role `admin`, active).
 
 ### 3. Configure Supabase Auth URLs
 
@@ -149,10 +153,13 @@ docs/                  architecture, database, deployment, testing, defense
 |---|---|
 | `npm run lint` | Pass |
 | `npm run build` | Pass |
-| Unauthenticated route redirects | Pass (`/` → `/login`, `/dashboard` → `/login?next=%2Fdashboard`) |
-| Auth pages render; `kk` default and `ru` cookie switch | Pass |
+| Production deployment | Live at <https://crm-nurali.vercel.app> (Vercel project `crm-nurali`) |
+| Unauthenticated production route redirects | Pass (`/` → `/login`, `/dashboard`, `/analytics`, `/admin/users` → `/login?next=...`) |
+| Production auth pages (`/login`, `/register`, `/forgot-password`, `/reset-password`) | Pass (`200`); default Kazakh `lang="kk"` |
 | Migration SQL in embedded Postgres (triggers, guards, RLS) | Pass (33 checks) |
-| Cloud Supabase migration applied | **Pending — run SQL in Supabase Dashboard** |
-| Authenticated end-to-end flow on cloud DB | Pending migration + admin user |
+| Cloud Supabase migration applied | Pass (5 tables, RLS on all, 18 policies, 8 triggers verified by query) |
+| Supabase Auth URLs configured | Pass (Site URL + production, preview wildcard, localhost callbacks) |
+| First admin profile | Pass (`nuraliazamatuly90@gmail.com`, active `admin`) |
+| Authenticated end-to-end flow on cloud DB | Pending account-owner login test (password not used by automation) |
 
 See [docs/TESTING.md](docs/TESTING.md) for details and the manual E2E checklist.

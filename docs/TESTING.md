@@ -64,21 +64,35 @@ Covered cases:
 - **Admin RLS:** sees all deals and tasks; can update any deal and any profile.
 - **Deactivated user:** sees no deals and no tasks.
 
-### 5. Cloud Supabase connectivity
+### 5. Cloud Supabase and production hosting
 
-- Auth health endpoint: `200`.
-- `GET /rest/v1/profiles` with publishable key: `404 PGRST205` — table not found in schema cache.
+Cloud setup completed via Supabase CLI and Vercel CLI:
 
-This confirms the migration has **not yet been applied** to the cloud Supabase project. Only a publishable key is available in this environment; DDL requires running the SQL in Supabase Dashboard → SQL Editor (or supplying an administrative connection).
+- Migration applied to project `njyecmalqoejorzccvxr`; verification query returned:
+  - tables: `customer_interactions`, `customers`, `deals`, `profiles`, `tasks`;
+  - RLS enabled on all five tables;
+  - 18 policies and 8 public triggers created.
+- `GET /rest/v1/profiles` with the publishable key and no user session returns `401` (`permission denied for table profiles`), confirming `anon` has no table access.
+- One confirmed auth user existed before migration (`nuraliazamatuly90@gmail.com`); profile was backfilled and promoted to active `admin`.
+- Supabase Auth config pushed with `supabase config push`:
+  - **Site URL:** `https://crm-nurali.vercel.app`
+  - **Redirect URLs:** `https://crm-nurali.vercel.app/auth/callback`, `https://crm-nurali-*-nurali0330nurs-projects.vercel.app/auth/callback`, `http://localhost:3000/auth/callback`
+  - `supabase config diff` reports no remaining differences.
+- Vercel project `crm-nurali` linked to GitHub `n3rali/CRM-nurali` (`main`), env vars set for Production/Preview/Development, production deployment ready at <https://crm-nurali.vercel.app>.
+- Production smoke test:
+  - `/` → `307 /login`;
+  - `/dashboard`, `/analytics`, `/admin/users` → `307 /login?next=...`;
+  - `/login`, `/register`, `/forgot-password`, `/reset-password` → `200`;
+  - default login page has `<html lang="kk">` and heading “Кіру”.
 
 ### Not run
 
-- Authenticated end-to-end tests on the cloud database (blocked by unapplied migration; no seeded admin credentials).
+- Authenticated browser end-to-end tests on the live cloud database (no account password was used by automation; run the checklist below after logging in).
 - Browser-based visual/accessibility testing (no browser automation installed; layout was built responsively but not screenshot-tested).
 - Email delivery tests for confirmation and password recovery emails.
-- Vercel deployment.
+- Optional Module 8 features.
 
-## Manual end-to-end checklist after applying migration
+## Manual end-to-end checklist (live production)
 
 ### Auth
 

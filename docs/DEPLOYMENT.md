@@ -2,6 +2,8 @@
 
 Target setup: **Vercel** for Next.js and **Supabase** for Auth + PostgreSQL.
 
+**Current deployment:** <https://crm-nurali.vercel.app> (Vercel project `crm-nurali`, GitHub `n3rali/CRM-nurali`, branch `main`; Supabase project ref `njyecmalqoejorzccvxr`).
+
 ## 1. Supabase project setup
 
 ### 1.1 Environment values
@@ -26,10 +28,13 @@ In **Authentication** → **URL Configuration**:
 
 - **Site URL**
   - Local: `http://localhost:3000`
-  - Production: `https://<your-vercel-domain>`
-- **Redirect URLs** — add both:
+  - Production (current): `https://crm-nurali.vercel.app`
+- **Redirect URLs** — add all:
+  - `https://crm-nurali.vercel.app/auth/callback`
+  - `https://crm-nurali-*-nurali0330nurs-projects.vercel.app/auth/callback` (preview deployments)
   - `http://localhost:3000/auth/callback`
-  - `https://<your-vercel-domain>/auth/callback`
+
+Current project URLs are configured and verified (`supabase config diff` is clean).
 
 If Supabase rejects the callback URL because of query parameters, add a wildcard pattern such as `https://<your-vercel-domain>/auth/callback**`.
 

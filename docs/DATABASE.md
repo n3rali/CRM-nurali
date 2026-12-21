@@ -227,4 +227,4 @@ The migration was executed against an embedded PostgreSQL (PGlite) instance with
 - hard delete denied for managers,
 - inactive users seeing no deals or tasks.
 
-The `create extension if not exists pgcrypto` statement was omitted in the embedded run (built-in `gen_random_uuid()` was used); on Supabase it executes normally. The migration has not yet been applied to the cloud project in this environment.
+The `create extension if not exists pgcrypto` statement was omitted in the embedded PGlite run (built-in `gen_random_uuid()` was used); on Supabase it executed normally. The migration is applied to cloud project `njyecmalqoejorzccvxr`; a verification query confirmed 5 tables, RLS enabled on all 5, 18 policies, and 8 triggers.
