@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv } from "@/lib/supabase/config";
+import { getSessionClaims } from "@/lib/supabase/session";
 
 const PUBLIC_PATHS = [
   "/login",
@@ -41,9 +42,7 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getSessionClaims(supabase);
 
   const { pathname, search } = request.nextUrl;
 

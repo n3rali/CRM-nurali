@@ -1,21 +1,22 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getSessionClaims } from "@/lib/supabase/session";
 import type { Profile, UserRole } from "@/lib/types";
 
 export function roleHome(role: UserRole) {
   return role === "employee" ? "/kanban" : "/dashboard";
 }
 
-export async function getCurrentProfile() {
+export const getCurrentProfile = cache(async () => {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const claims = await getSessionClaims(supabase);
 
-  if (!user) {
+  if (!claims) {
     return { supabase, user: null, profile: null };
   }
 
+  const user = { id: claims.sub, email: claims.email };
   const { data } = await supabase
     .from("profiles")
     .select("*")
@@ -23,7 +24,7 @@ export async function getCurrentProfile() {
     .maybeSingle();
 
   return { supabase, user, profile: (data as Profile | null) ?? null };
-}
+});
 
 export async function requireUser() {
   const ctx = await getCurrentProfile();
