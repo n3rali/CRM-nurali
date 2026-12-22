@@ -32,6 +32,12 @@ export default async function AnalyticsPage() {
   const completedDeals = deals.filter((deal) => deal.status === "completed");
   const activeValue = activeDeals.reduce((sum, deal) => sum + Number(deal.amount), 0);
   const completedValue = completedDeals.reduce((sum, deal) => sum + Number(deal.amount), 0);
+  const conversionRate =
+    deals.length > 0 ? `${Math.round((completedDeals.length / deals.length) * 100)}%` : "—";
+  const averageDealValue =
+    completedDeals.length > 0
+      ? formatMoney(completedValue / completedDeals.length, locale)
+      : "—";
 
   const monthMap = new Map<string, { label: string; total: number; count: number }>();
   for (const deal of completedDeals) {
@@ -86,13 +92,18 @@ export default async function AnalyticsPage() {
     <>
       <PageHeader title={t.analytics.title} description={t.analytics.description} />
 
-      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           label={t.analytics.totalCustomers}
           value={customersResult.count ?? 0}
           icon="customers"
         />
-        <StatCard label={t.analytics.activeDeals} value={activeDeals.length} icon="deals" />
+        <StatCard
+          label={t.analytics.activeDeals}
+          value={activeDeals.length}
+          hint={`${t.analytics.totalDeals}: ${deals.length}`}
+          icon="deals"
+        />
         <StatCard
           label={t.analytics.activeDealsValue}
           value={formatMoney(activeValue, locale)}
@@ -103,6 +114,18 @@ export default async function AnalyticsPage() {
           value={completedDeals.length}
           hint={formatMoney(completedValue, locale)}
           icon="check"
+        />
+        <StatCard
+          label={t.analytics.conversionRate}
+          value={conversionRate}
+          hint={t.analytics.conversionRateHint}
+          icon="analytics"
+        />
+        <StatCard
+          label={t.analytics.avgDealValue}
+          value={averageDealValue}
+          hint={t.analytics.avgDealValueHint}
+          icon="wallet"
         />
       </div>
 
