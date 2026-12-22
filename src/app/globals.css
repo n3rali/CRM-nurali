@@ -1,33 +1,100 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
+  color-scheme: light;
+  --background: #f4f7f6;
   --surface: #ffffff;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #2563eb;
+  --surface-low: #edf3f1;
+  --surface-high: #e0eae7;
+  --foreground: #15211f;
+  --muted: #52635f;
+  --border: #d8e3e0;
+  --outline: #9db1ac;
+  --primary: #006874;
+  --primary-hover: #00545e;
   --primary-foreground: #ffffff;
-  --danger: #dc2626;
-  --radius: 0.75rem;
+  --primary-container: #c5ebef;
+  --on-primary-container: #002f35;
+  --secondary-container: #d7e8e4;
+  --on-secondary-container: #133330;
+  --danger: #b3261e;
+  --danger-hover: #8f1d17;
+  --danger-container: #ffdad6;
+  --success: #176b4d;
+  --success-container: #c9f2df;
+  --warning: #7a5900;
+  --warning-container: #ffdea6;
+  --info: #1c5fa8;
+  --info-container: #d5e6ff;
+  --violet: #61499e;
+  --violet-container: #e9ddff;
+  --radius: 1.25rem;
+  --radius-field: 0.875rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-high: var(--surface-high);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-outline: var(--outline);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
   --color-danger: var(--danger);
-  --radius-lg: var(--radius);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-container: var(--danger-container);
+  --color-success: var(--success);
+  --color-success-container: var(--success-container);
+  --color-warning: var(--warning);
+  --color-warning-container: var(--warning-container);
+  --color-info: var(--info);
+  --color-info-container: var(--info-container);
+  --color-violet: var(--violet);
+  --color-violet-container: var(--violet-container);
+  --radius-card: var(--radius);
+  --radius-field: var(--radius-field);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

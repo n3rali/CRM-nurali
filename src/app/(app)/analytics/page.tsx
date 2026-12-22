@@ -1,4 +1,5 @@
 import { AnalyticsCharts, type MonthlySale } from "@/components/analytics/AnalyticsCharts";
+import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatCard } from "@/components/ui/StatCard";
@@ -53,6 +54,7 @@ export default async function AnalyticsPage() {
     .map(([key, value]) => ({ key, ...value }));
 
   const statusData = DEAL_STATUSES.map((status) => ({
+    status,
     label: t.dealStatus[status],
     count: deals.filter((deal) => deal.status === status).length,
   }));
@@ -84,17 +86,23 @@ export default async function AnalyticsPage() {
     <>
       <PageHeader title={t.analytics.title} description={t.analytics.description} />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t.analytics.totalCustomers} value={customersResult.count ?? 0} />
-        <StatCard label={t.analytics.activeDeals} value={activeDeals.length} />
+      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          label={t.analytics.totalCustomers}
+          value={customersResult.count ?? 0}
+          icon="customers"
+        />
+        <StatCard label={t.analytics.activeDeals} value={activeDeals.length} icon="deals" />
         <StatCard
           label={t.analytics.activeDealsValue}
           value={formatMoney(activeValue, locale)}
+          icon="wallet"
         />
         <StatCard
           label={t.analytics.completedDeals}
           value={completedDeals.length}
           hint={formatMoney(completedValue, locale)}
+          icon="check"
         />
       </div>
 
@@ -106,32 +114,34 @@ export default async function AnalyticsPage() {
       />
 
       {isAdmin && (
-        <div className="mt-4 rounded-lg border border-border bg-surface p-4 shadow-sm">
-          <h2 className="mb-4 font-semibold text-foreground">
+        <Card className="mt-4">
+          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
             {t.analytics.managerPerformance}
           </h2>
           {managers.length === 0 ? (
-            <EmptyState title={t.analytics.noData} />
+            <EmptyState title={t.analytics.noData} className="border-0 bg-transparent py-8" />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-border text-xs uppercase text-muted">
-                  <tr>
-                    <th className="py-2 pr-4 font-medium">{t.analytics.manager}</th>
-                    <th className="py-2 pr-4 font-medium">{t.analytics.dealsCount}</th>
-                    <th className="py-2 pr-4 font-medium">{t.analytics.activeCount}</th>
-                    <th className="py-2 pr-4 font-medium">{t.analytics.completedCount}</th>
-                    <th className="py-2 font-medium">{t.analytics.totalValue}</th>
+                <thead className="text-xs uppercase tracking-wide text-muted">
+                  <tr className="border-b border-border">
+                    <th className="pb-3 pr-4 font-medium">{t.analytics.manager}</th>
+                    <th className="pb-3 pr-4 text-right font-medium">{t.analytics.dealsCount}</th>
+                    <th className="pb-3 pr-4 text-right font-medium">{t.analytics.activeCount}</th>
+                    <th className="pb-3 pr-4 text-right font-medium">
+                      {t.analytics.completedCount}
+                    </th>
+                    <th className="pb-3 text-right font-medium">{t.analytics.totalValue}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-y divide-border/70">
                   {managers.map((manager) => (
-                    <tr key={manager.name}>
-                      <td className="py-3 pr-4 font-medium">{manager.name}</td>
-                      <td className="py-3 pr-4">{manager.deals}</td>
-                      <td className="py-3 pr-4">{manager.active}</td>
-                      <td className="py-3 pr-4">{manager.completed}</td>
-                      <td className="py-3 font-medium">
+                    <tr key={manager.name} className="transition-colors hover:bg-surface-low/60">
+                      <td className="py-3 pr-4 font-medium text-foreground">{manager.name}</td>
+                      <td className="py-3 pr-4 text-right tabular-nums">{manager.deals}</td>
+                      <td className="py-3 pr-4 text-right tabular-nums">{manager.active}</td>
+                      <td className="py-3 pr-4 text-right tabular-nums">{manager.completed}</td>
+                      <td className="py-3 text-right font-semibold tabular-nums text-foreground">
                         {formatMoney(manager.total, locale)}
                       </td>
                     </tr>
@@ -140,7 +150,7 @@ export default async function AnalyticsPage() {
               </table>
             </div>
           )}
-        </div>
+        </Card>
       )}
     </>
   );

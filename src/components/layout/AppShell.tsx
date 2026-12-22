@@ -34,9 +34,12 @@ export function AppShell({
           dictionary={dictionary}
           locale={locale}
           profile={profile}
+          menuOpen={menuOpen}
           onMenuClick={() => setMenuOpen(true)}
         />
-        <main className="flex-1 p-4 md:p-6">{children}</main>
+        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 md:p-6 lg:p-8">
+          {children}
+        </main>
       </div>
     </div>
   );

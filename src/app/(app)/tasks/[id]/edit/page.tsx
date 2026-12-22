@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TaskForm } from "@/components/tasks/TaskForm";
 import { Card } from "@/components/ui/Card";
+import { buttonStyles } from "@/components/ui/Button";
 import { ConfirmActionForm } from "@/components/ui/ConfirmActionForm";
+import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { deleteTaskAction, updateTaskAction } from "@/lib/actions/tasks";
 import { requireUser } from "@/lib/auth";
@@ -43,7 +45,8 @@ export default async function EditTaskPage({
       <PageHeader
         title={t.tasks.editTitle}
         actions={
-          <Link href="/tasks" className="text-sm text-primary hover:underline">
+          <Link href="/tasks" className={buttonStyles("ghost")}>
+            <Icon name="arrowLeft" className="h-4 w-4" />
             {t.tasks.backToList}
           </Link>
         }

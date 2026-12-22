@@ -9,17 +9,17 @@ export default async function RegisterPage() {
   const t = getDictionary(await getLocale());
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold text-foreground">{t.auth.register}</h1>
-        <p className="mt-1 text-sm text-muted">{t.auth.registerDescription}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t.auth.register}</h1>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.auth.registerDescription}</p>
       </div>
       <ActionForm
         action={registerAction}
         submitLabel={t.auth.register}
         pendingLabel={t.common.loading}
         submitClassName="w-full"
-        className="space-y-3"
+        className="space-y-4"
       >
         <FormField label={t.auth.fullName} htmlFor="fullName">
           <Input id="fullName" name="fullName" autoComplete="name" required />
@@ -40,7 +40,7 @@ export default async function RegisterPage() {
       </ActionForm>
       <p className="text-sm text-muted">
         {t.auth.haveAccount}{" "}
-        <Link href="/login" className="text-primary hover:underline">
+        <Link href="/login" className="font-medium text-primary hover:underline">
           {t.auth.login}
         </Link>
       </p>

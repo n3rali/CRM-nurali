@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import type { Locale } from "@/lib/i18n";
 
-export function LocaleSwitcher({ locale }: { locale: Locale }) {
+export function LocaleSwitcher({ locale, label }: { locale: Locale; label: string }) {
   const router = useRouter();
 
   function change(next: Locale) {
@@ -12,25 +12,31 @@ export function LocaleSwitcher({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="flex items-center gap-1 rounded-lg border border-border p-1 text-xs font-medium">
+    <div
+      role="group"
+      aria-label={label}
+      className="flex items-center gap-0.5 rounded-full border border-border/70 bg-surface-low p-1 text-xs font-semibold"
+    >
       <button
         type="button"
+        aria-pressed={locale === "kk"}
         onClick={() => change("kk")}
-        className={`rounded-md px-2 py-1 ${
+        className={`h-8 cursor-pointer rounded-full px-2.5 transition-colors ${
           locale === "kk"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted hover:bg-background"
+            ? "bg-surface text-foreground shadow-sm"
+            : "text-muted hover:text-foreground"
         }`}
       >
         ҚАЗ
       </button>
       <button
         type="button"
+        aria-pressed={locale === "ru"}
         onClick={() => change("ru")}
-        className={`rounded-md px-2 py-1 ${
+        className={`h-8 cursor-pointer rounded-full px-2.5 transition-colors ${
           locale === "ru"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted hover:bg-background"
+            ? "bg-surface text-foreground shadow-sm"
+            : "text-muted hover:text-foreground"
         }`}
       >
         РУС

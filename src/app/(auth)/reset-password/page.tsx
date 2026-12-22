@@ -9,17 +9,19 @@ export default async function ResetPasswordPage() {
   const t = getDictionary(await getLocale());
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold text-foreground">{t.auth.resetPassword}</h1>
-        <p className="mt-1 text-sm text-muted">{t.auth.resetDescription}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          {t.auth.resetPassword}
+        </h1>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.auth.resetDescription}</p>
       </div>
       <ActionForm
         action={updatePasswordAction}
         submitLabel={t.auth.savePassword}
         pendingLabel={t.common.loading}
         submitClassName="w-full"
-        className="space-y-3"
+        className="space-y-4"
       >
         <FormField label={t.auth.password} htmlFor="password">
           <Input
@@ -42,7 +44,7 @@ export default async function ResetPasswordPage() {
           />
         </FormField>
       </ActionForm>
-      <Link href="/login" className="inline-block text-sm text-primary hover:underline">
+      <Link href="/login" className="inline-block text-sm font-medium text-primary hover:underline">
         {t.auth.backToLogin}
       </Link>
     </div>

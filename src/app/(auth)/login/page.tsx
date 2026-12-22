@@ -22,18 +22,18 @@ export default async function LoginPage({
           : null;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold text-foreground">{t.auth.login}</h1>
-        <p className="mt-1 text-sm text-muted">{t.auth.loginDescription}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t.auth.login}</h1>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.auth.loginDescription}</p>
       </div>
       {notice && (
         <p
           role={params.error ? "alert" : "status"}
-          className={`rounded-lg border px-3 py-2 text-sm ${
+          className={`rounded-field px-3.5 py-2.5 text-sm font-medium ${
             params.error
-              ? "border-danger/30 bg-red-50 text-danger"
-              : "border-emerald-200 bg-emerald-50 text-emerald-700"
+              ? "bg-danger-container text-danger"
+              : "bg-success-container text-success"
           }`}
         >
           {notice}
@@ -44,7 +44,7 @@ export default async function LoginPage({
         submitLabel={t.auth.login}
         pendingLabel={t.common.loading}
         submitClassName="w-full"
-        className="space-y-3"
+        className="space-y-4"
       >
         <input type="hidden" name="next" value={params.next ?? ""} />
         <FormField label={t.auth.email} htmlFor="email">
@@ -61,10 +61,10 @@ export default async function LoginPage({
         </FormField>
       </ActionForm>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <Link href="/forgot-password" className="text-primary hover:underline">
+        <Link href="/forgot-password" className="font-medium text-primary hover:underline">
           {t.auth.forgotPassword}
         </Link>
-        <Link href="/register" className="text-primary hover:underline">
+        <Link href="/register" className="font-medium text-primary hover:underline">
           {t.auth.noAccount} {t.auth.register}
         </Link>
       </div>

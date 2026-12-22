@@ -24,7 +24,11 @@ export function DealStatusBadge({
   status: DealStatus;
   dictionary: Dictionary;
 }) {
-  return <Badge tone={dealTones[status]}>{dictionary.dealStatus[status]}</Badge>;
+  return (
+    <Badge tone={dealTones[status]} dot>
+      {dictionary.dealStatus[status]}
+    </Badge>
+  );
 }
 
 export function PriorityBadge({
@@ -34,5 +38,9 @@ export function PriorityBadge({
   priority: TaskPriority;
   dictionary: Dictionary;
 }) {
-  return <Badge tone={priorityTones[priority]}>{dictionary.priority[priority]}</Badge>;
+  return (
+    <Badge tone={priorityTones[priority]} dot>
+      {dictionary.priority[priority]}
+    </Badge>
+  );
 }

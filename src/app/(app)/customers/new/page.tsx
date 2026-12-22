@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { CustomerForm } from "@/components/customers/CustomerForm";
 import { Card } from "@/components/ui/Card";
+import { buttonStyles } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { createCustomerAction } from "@/lib/actions/customers";
 import { requireUser } from "@/lib/auth";
@@ -15,7 +17,8 @@ export default async function NewCustomerPage() {
       <PageHeader
         title={t.customers.createTitle}
         actions={
-          <Link href="/customers" className="text-sm text-primary hover:underline">
+          <Link href="/customers" className={buttonStyles("ghost")}>
+            <Icon name="arrowLeft" className="h-4 w-4" />
             {t.customers.backToList}
           </Link>
         }

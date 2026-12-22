@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Select } from "@/components/ui/Select";
 import { DealStatusBadge } from "@/components/ui/StatusBadge";
@@ -53,13 +54,14 @@ export default async function DealsPage({
         description={t.deals.description}
         actions={
           <Link href="/deals/new" className={buttonStyles("primary")}>
+            <Icon name="plus" className="h-4 w-4" />
             {t.deals.createTitle}
           </Link>
         }
       />
 
-      <form className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-surface p-4">
-        <div className="w-full space-y-1 sm:w-52">
+      <form className="mb-4 flex flex-wrap items-end gap-3 rounded-card bg-surface p-4 md:p-5">
+        <div className="w-full space-y-1.5 sm:w-52">
           <label htmlFor="status" className="text-sm font-medium text-foreground">
             {t.deals.filterStatus}
           </label>
@@ -72,7 +74,7 @@ export default async function DealsPage({
             ))}
           </Select>
         </div>
-        <div className="min-w-[220px] flex-1 space-y-1">
+        <div className="min-w-[220px] flex-1 space-y-1.5">
           <label htmlFor="customer" className="text-sm font-medium text-foreground">
             {t.deals.filterCustomer}
           </label>
@@ -86,10 +88,11 @@ export default async function DealsPage({
           </Select>
         </div>
         <button type="submit" className={buttonStyles("primary")}>
+          <Icon name="search" className="h-4 w-4" />
           {t.common.filter}
         </button>
-        <Link href="/deals" className={buttonStyles("secondary")}>
-          {t.common.all}
+        <Link href="/deals" className={buttonStyles("ghost")}>
+          {t.common.reset}
         </Link>
       </form>
 
@@ -104,9 +107,10 @@ export default async function DealsPage({
           }
         />
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="overflow-hidden rounded-card bg-surface">
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-border bg-background text-xs uppercase text-muted">
+            <thead className="border-b border-border bg-surface-low/70 text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{t.deals.name}</th>
                 <th className="px-4 py-3 font-medium">{t.deals.customer}</th>
@@ -117,25 +121,28 @@ export default async function DealsPage({
                 <th className="px-4 py-3 font-medium">{t.common.actions}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody className="divide-y divide-border/70">
               {deals.map((deal) => (
-                <tr key={deal.id} className="hover:bg-background/60">
-                  <td className="px-4 py-3 font-medium">{deal.title}</td>
-                  <td className="px-4 py-3 text-muted">{deal.customers?.full_name ?? "—"}</td>
-                  <td className="px-4 py-3 text-muted">
+                <tr key={deal.id} className="transition-colors hover:bg-surface-low/50">
+                  <td className="px-4 py-3.5 font-medium text-foreground">{deal.title}</td>
+                  <td className="px-4 py-3.5 text-muted">{deal.customers?.full_name ?? "—"}</td>
+                  <td className="px-4 py-3.5 text-muted">
                     {deal.profiles?.full_name || deal.profiles?.email || "—"}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 font-medium">
+                  <td className="whitespace-nowrap px-4 py-3.5 font-semibold tabular-nums text-foreground">
                     {formatMoney(Number(deal.amount), locale)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <DealStatusBadge status={deal.status} dictionary={t} />
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-muted">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-muted">
                     {formatDate(deal.created_at, locale)}
                   </td>
-                  <td className="px-4 py-3">
-                    <Link href={`/deals/${deal.id}/edit`} className="text-primary hover:underline">
+                  <td className="px-4 py-3.5">
+                    <Link
+                      href={`/deals/${deal.id}/edit`}
+                      className="text-sm font-medium text-primary hover:underline"
+                    >
                       {t.common.edit}
                     </Link>
                   </td>
@@ -143,6 +150,7 @@ export default async function DealsPage({
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </>

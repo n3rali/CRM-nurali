@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { ConfirmActionForm } from "@/components/ui/ConfirmActionForm";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { FormField } from "@/components/ui/FormField";
+import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Select } from "@/components/ui/Select";
 import { DealStatusBadge } from "@/components/ui/StatusBadge";
@@ -73,16 +74,17 @@ export default async function CustomerDetailsPage({
               {t.common.edit}
             </Link>
             <Link href="/customers" className={buttonStyles("ghost")}>
+              <Icon name="arrowLeft" className="h-4 w-4" />
               {t.customers.backToList}
             </Link>
           </>
         }
       />
 
-      <div className="grid gap-4 xl:grid-cols-1">
+      <div className="grid gap-4">
         <Card>
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="grid flex-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <dt className="text-muted">{t.customers.type}</dt>
                 <dd className="mt-1">
@@ -123,39 +125,44 @@ export default async function CustomerDetailsPage({
         </Card>
 
         <Card>
-          <h2 className="mb-4 font-semibold text-foreground">{t.customers.dealsTitle}</h2>
+          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+            {t.customers.dealsTitle}
+          </h2>
           {deals.length === 0 ? (
-            <EmptyState title={t.customers.noDeals} />
+            <EmptyState title={t.customers.noDeals} className="border-0 bg-surface-low/50 py-8" />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-border text-xs uppercase text-muted">
+                <thead className="border-b border-border text-xs uppercase tracking-wide text-muted">
                   <tr>
-                    <th className="py-2 pr-4 font-medium">{t.deals.name}</th>
-                    <th className="py-2 pr-4 font-medium">{t.deals.manager}</th>
-                    <th className="py-2 pr-4 font-medium">{t.deals.amount}</th>
-                    <th className="py-2 pr-4 font-medium">{t.deals.status}</th>
-                    <th className="py-2 font-medium">{t.common.createdAt}</th>
+                    <th className="pb-3 pr-4 font-medium">{t.deals.name}</th>
+                    <th className="pb-3 pr-4 font-medium">{t.deals.manager}</th>
+                    <th className="pb-3 pr-4 font-medium">{t.deals.amount}</th>
+                    <th className="pb-3 pr-4 font-medium">{t.deals.status}</th>
+                    <th className="pb-3 font-medium">{t.common.createdAt}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-y divide-border/70">
                   {deals.map((deal) => (
-                    <tr key={deal.id}>
-                      <td className="py-3 pr-4 font-medium">
-                        <Link href={`/deals/${deal.id}/edit`} className="hover:text-primary">
+                    <tr key={deal.id} className="transition-colors hover:bg-surface-low/50">
+                      <td className="py-3.5 pr-4 font-medium">
+                        <Link
+                          href={`/deals/${deal.id}/edit`}
+                          className="text-foreground transition-colors hover:text-primary"
+                        >
                           {deal.title}
                         </Link>
                       </td>
-                      <td className="py-3 pr-4 text-muted">
+                      <td className="py-3.5 pr-4 text-muted">
                         {deal.profiles?.full_name || deal.profiles?.email || "—"}
                       </td>
-                      <td className="py-3 pr-4 font-medium">
+                      <td className="whitespace-nowrap py-3.5 pr-4 font-semibold tabular-nums">
                         {formatMoney(Number(deal.amount), locale)}
                       </td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3.5 pr-4">
                         <DealStatusBadge status={deal.status} dictionary={t} />
                       </td>
-                      <td className="whitespace-nowrap py-3 text-muted">
+                      <td className="whitespace-nowrap py-3.5 text-muted">
                         {formatDate(deal.created_at, locale)}
                       </td>
                     </tr>
@@ -167,13 +174,15 @@ export default async function CustomerDetailsPage({
         </Card>
 
         <Card>
-          <h2 className="mb-4 font-semibold text-foreground">{t.customers.interactionsTitle}</h2>
+          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+            {t.customers.interactionsTitle}
+          </h2>
           <ActionForm
             action={addInteractionAction}
             submitLabel={t.customers.addInteraction}
             pendingLabel={t.common.saving}
             resetOnSuccess
-            className="mb-6 space-y-3 rounded-lg border border-border bg-background p-4"
+            className="mb-6 space-y-3 rounded-card bg-surface-low p-4"
           >
             <input type="hidden" name="customerId" value={customer.id} />
             <div className="max-w-xs">
@@ -200,12 +209,16 @@ export default async function CustomerDetailsPage({
           </ActionForm>
 
           {interactions.length === 0 ? (
-            <EmptyState title={t.customers.noInteractions} />
+            <EmptyState title={t.customers.noInteractions} className="border-0 bg-surface-low/50 py-8" />
           ) : (
-            <ol className="space-y-4">
+            <ol className="space-y-5">
               {interactions.map((interaction) => (
-                <li key={interaction.id} className="border-l-2 border-primary/30 pl-4">
-                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                <li key={interaction.id} className="relative border-l-2 border-primary/25 pl-4">
+                  <span
+                    className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-primary"
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
                     <Badge tone="info">{t.interactionType[interaction.type]}</Badge>
                     <span className="text-muted">
                       {formatDateTime(interaction.created_at, locale)}
@@ -214,7 +227,7 @@ export default async function CustomerDetailsPage({
                       · {interaction.profiles?.full_name || interaction.profiles?.email || "—"}
                     </span>
                   </div>
-                  <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">
+                  <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-foreground">
                     {interaction.content}
                   </p>
                 </li>

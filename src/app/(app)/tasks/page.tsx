@@ -3,6 +3,7 @@ import { ActionForm } from "@/components/ui/ActionForm";
 import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Select } from "@/components/ui/Select";
 import { PriorityBadge } from "@/components/ui/StatusBadge";
@@ -76,13 +77,14 @@ export default async function TasksPage({
         description={t.tasks.description}
         actions={
           <Link href="/tasks/new" className={buttonStyles("primary")}>
+            <Icon name="plus" className="h-4 w-4" />
             {t.tasks.createTitle}
           </Link>
         }
       />
 
-      <form className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-surface p-4">
-        <div className="w-full space-y-1 sm:w-48">
+      <form className="mb-4 flex flex-wrap items-end gap-3 rounded-card bg-surface p-4 md:p-5">
+        <div className="w-full space-y-1.5 sm:w-48">
           <label htmlFor="status" className="text-sm font-medium text-foreground">
             {t.tasks.filterStatus}
           </label>
@@ -93,7 +95,7 @@ export default async function TasksPage({
             <option value="overdue">{t.tasks.overdue}</option>
           </Select>
         </div>
-        <div className="w-full space-y-1 sm:w-48">
+        <div className="w-full space-y-1.5 sm:w-48">
           <label htmlFor="priority" className="text-sm font-medium text-foreground">
             {t.tasks.filterPriority}
           </label>
@@ -107,7 +109,7 @@ export default async function TasksPage({
           </Select>
         </div>
         {isAdmin && (
-          <div className="min-w-[200px] flex-1 space-y-1">
+          <div className="min-w-[200px] flex-1 space-y-1.5">
             <label htmlFor="assignee" className="text-sm font-medium text-foreground">
               {t.tasks.filterAssignee}
             </label>
@@ -122,10 +124,11 @@ export default async function TasksPage({
           </div>
         )}
         <button type="submit" className={buttonStyles("primary")}>
+          <Icon name="search" className="h-4 w-4" />
           {t.common.filter}
         </button>
-        <Link href="/tasks" className={buttonStyles("secondary")}>
-          {t.common.all}
+        <Link href="/tasks" className={buttonStyles("ghost")}>
+          {t.common.reset}
         </Link>
       </form>
 
@@ -140,9 +143,10 @@ export default async function TasksPage({
           }
         />
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="overflow-hidden rounded-card bg-surface">
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-border bg-background text-xs uppercase text-muted">
+            <thead className="border-b border-border bg-surface-low/70 text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{t.tasks.name}</th>
                 <th className="px-4 py-3 font-medium">{t.tasks.assignee}</th>
@@ -152,41 +156,41 @@ export default async function TasksPage({
                 <th className="px-4 py-3 font-medium">{t.common.actions}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody className="divide-y divide-border/70">
               {tasks.map((task) => {
                 const overdue = isOverdue(task.due_at, task.is_completed);
                 return (
-                  <tr key={task.id} className="hover:bg-background/60">
-                    <td className="px-4 py-3 font-medium">{task.title}</td>
-                    <td className="px-4 py-3 text-muted">
+                  <tr key={task.id} className="transition-colors hover:bg-surface-low/50">
+                    <td className="px-4 py-3.5 font-medium text-foreground">{task.title}</td>
+                    <td className="px-4 py-3.5 text-muted">
                       {task.profiles?.full_name || task.profiles?.email || "—"}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       <PriorityBadge priority={task.priority} dictionary={t} />
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-muted">
+                    <td className="whitespace-nowrap px-4 py-3.5 text-muted">
                       <span className={overdue ? "font-medium text-danger" : ""}>
                         {formatDateTime(task.due_at, locale)}
                       </span>
                       {overdue && (
-                        <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
-                          {t.tasks.overdue}
+                        <span className="ml-2 inline-flex">
+                          <Badge tone="danger">{t.tasks.overdue}</Badge>
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3">
-                      <Badge tone={task.is_completed ? "success" : "neutral"}>
+                    <td className="px-4 py-3.5">
+                      <Badge tone={task.is_completed ? "success" : "neutral"} dot>
                         {task.is_completed ? t.tasks.completed : t.tasks.pending}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <ActionForm
                           action={toggleTaskAction}
                           submitLabel={task.is_completed ? t.tasks.markIncomplete : t.tasks.markComplete}
                           pendingLabel={t.common.loading}
                           submitVariant="secondary"
-                          submitClassName="px-2.5 py-1 text-xs"
+                          submitSize="sm"
                           className="flex flex-wrap items-center gap-2"
                         >
                           <input type="hidden" name="id" value={task.id} />
@@ -198,7 +202,7 @@ export default async function TasksPage({
                         </ActionForm>
                         <Link
                           href={`/tasks/${task.id}/edit`}
-                          className="text-primary hover:underline"
+                          className="text-sm font-medium text-primary hover:underline"
                         >
                           {t.common.edit}
                         </Link>
@@ -209,6 +213,7 @@ export default async function TasksPage({
               })}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </>

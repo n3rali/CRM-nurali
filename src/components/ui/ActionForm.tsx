@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
-import { Button, type ButtonVariant } from "./Button";
+import { Button, type ButtonSize, type ButtonVariant } from "./Button";
 import { initialActionState, type ActionState } from "@/lib/types";
 
 export type FormAction = (state: ActionState, formData: FormData) => Promise<ActionState>;
@@ -11,16 +11,18 @@ function SubmitButton({
   label,
   pendingLabel,
   variant,
+  size,
   className,
 }: {
   label: string;
   pendingLabel: string;
   variant: ButtonVariant;
+  size: ButtonSize;
   className?: string;
 }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" variant={variant} disabled={pending} className={className}>
+    <Button type="submit" variant={variant} size={size} disabled={pending} className={className}>
       {pending ? pendingLabel : label}
     </Button>
   );
@@ -33,6 +35,7 @@ export function ActionForm({
   children,
   className = "",
   submitVariant = "primary",
+  submitSize = "md",
   submitClassName = "",
   resetOnSuccess = false,
 }: {
@@ -42,6 +45,7 @@ export function ActionForm({
   children: ReactNode;
   className?: string;
   submitVariant?: ButtonVariant;
+  submitSize?: ButtonSize;
   submitClassName?: string;
   resetOnSuccess?: boolean;
 }) {
@@ -58,12 +62,18 @@ export function ActionForm({
     <form ref={formRef} action={formAction} className={className}>
       {children}
       {state.error && (
-        <p role="alert" className="text-sm text-danger">
+        <p
+          role="alert"
+          className="rounded-field bg-danger-container px-3.5 py-2.5 text-sm font-medium text-danger"
+        >
           {state.error}
         </p>
       )}
       {state.ok && state.message && (
-        <p role="status" className="text-sm text-emerald-700">
+        <p
+          role="status"
+          className="rounded-field bg-success-container px-3.5 py-2.5 text-sm font-medium text-success"
+        >
           {state.message}
         </p>
       )}
@@ -71,6 +81,7 @@ export function ActionForm({
         label={submitLabel}
         pendingLabel={pendingLabel}
         variant={submitVariant}
+        size={submitSize}
         className={submitClassName}
       />
     </form>

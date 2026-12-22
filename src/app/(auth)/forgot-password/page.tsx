@@ -9,23 +9,25 @@ export default async function ForgotPasswordPage() {
   const t = getDictionary(await getLocale());
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold text-foreground">{t.auth.resetPassword}</h1>
-        <p className="mt-1 text-sm text-muted">{t.auth.forgotDescription}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          {t.auth.resetPassword}
+        </h1>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.auth.forgotDescription}</p>
       </div>
       <ActionForm
         action={forgotPasswordAction}
         submitLabel={t.auth.sendLink}
         pendingLabel={t.common.loading}
         submitClassName="w-full"
-        className="space-y-3"
+        className="space-y-4"
       >
         <FormField label={t.auth.email} htmlFor="email">
           <Input id="email" name="email" type="email" autoComplete="email" required />
         </FormField>
       </ActionForm>
-      <Link href="/login" className="inline-block text-sm text-primary hover:underline">
+      <Link href="/login" className="inline-block text-sm font-medium text-primary hover:underline">
         {t.auth.backToLogin}
       </Link>
     </div>

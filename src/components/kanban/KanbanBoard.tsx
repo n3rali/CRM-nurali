@@ -12,10 +12,19 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { useState, useTransition } from "react";
+import { Icon } from "@/components/ui/Icon";
 import { updateDealStatusAction } from "@/lib/actions/deals";
 import { formatMoney } from "@/lib/format";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { DEAL_STATUSES, type Deal, type DealStatus } from "@/lib/types";
+
+const statusDot: Record<DealStatus, string> = {
+  new: "bg-info",
+  in_progress: "bg-warning",
+  negotiation: "bg-violet",
+  completed: "bg-success",
+  cancelled: "bg-danger",
+};
 
 function KanbanCard({
   deal,
@@ -40,26 +49,24 @@ function KanbanCard({
     <div
       ref={setNodeRef}
       style={style}
-      className={`rounded-lg border border-border bg-surface p-3 shadow-sm ${
-        isDragging ? "relative z-50 opacity-90 shadow-lg" : ""
+      className={`rounded-card border border-border/60 bg-surface p-3.5 shadow-[0_1px_2px_rgba(21,33,31,0.05)] transition-shadow ${
+        isDragging ? "relative z-50 opacity-95 shadow-lg" : "hover:shadow-md"
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <p className="text-sm font-medium text-foreground">{deal.title}</p>
+        <p className="text-sm font-semibold leading-snug text-foreground">{deal.title}</p>
         <button
           type="button"
           {...attributes}
           {...listeners}
           aria-label={`${t.kanban.hint}: ${deal.title}`}
-          className="shrink-0 cursor-grab touch-none rounded px-1 text-muted hover:bg-background active:cursor-grabbing"
+          className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted transition-colors hover:bg-surface-low hover:text-foreground active:cursor-grabbing"
         >
-          ⋮⋮
+          <Icon name="grip" className="h-4 w-4" />
         </button>
       </div>
-      <p className="mt-1 text-xs text-muted">
-        {deal.customers?.full_name ?? "—"}
-      </p>
-      <p className="mt-2 text-sm font-semibold text-foreground">
+      <p className="mt-1.5 text-xs text-muted">{deal.customers?.full_name ?? "—"}</p>
+      <p className="mt-2.5 text-base font-semibold tabular-nums tracking-tight text-foreground">
         {formatMoney(Number(deal.amount), locale)}
       </p>
       <p className="mt-1 text-xs text-muted">
@@ -69,7 +76,7 @@ function KanbanCard({
         aria-label={`${t.deals.status}: ${deal.title}`}
         value={deal.status}
         onChange={(event) => onMove(deal.id, event.target.value as DealStatus)}
-        className="mt-3 w-full rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground outline-none focus:border-primary"
+        className="mt-3 h-8 w-full cursor-pointer rounded-lg bg-surface-low px-2.5 text-xs font-medium text-foreground outline-none transition-colors hover:bg-surface-high focus:ring-2 focus:ring-primary/40"
       >
         {DEAL_STATUSES.map((status) => (
           <option key={status} value={status}>
@@ -99,19 +106,25 @@ function KanbanColumn({
   return (
     <section
       ref={setNodeRef}
-      className={`w-[280px] shrink-0 rounded-lg border p-3 transition xl:w-auto xl:flex-1 ${
-        isOver ? "border-primary bg-primary/5" : "border-border bg-background"
+      className={`w-[280px] shrink-0 rounded-card p-3 transition-colors xl:w-auto xl:flex-1 ${
+        isOver ? "bg-primary-container/60 ring-2 ring-primary/40" : "bg-surface-low/70"
       }`}
     >
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-foreground">{t.dealStatus[status]}</h2>
-        <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-muted">
+      <div className="mb-3 flex items-center justify-between gap-2 px-1 pt-1">
+        <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+          <span
+            className={`h-2 w-2 rounded-full ${statusDot[status]}`}
+            aria-hidden="true"
+          />
+          {t.dealStatus[status]}
+        </h2>
+        <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted">
           {deals.length}
         </span>
       </div>
       <div className="space-y-3">
         {deals.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-border px-3 py-6 text-center text-xs text-muted">
+          <p className="rounded-card border border-dashed border-outline/50 px-3 py-7 text-center text-xs text-muted">
             {t.kanban.noDeals}
           </p>
         ) : (
@@ -182,15 +195,29 @@ export function KanbanBoard({
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm">
         <p className="text-muted">{t.kanban.hint}</p>
-        {isPending && <p className="text-muted">{t.common.saving}</p>}
+        {isPending && (
+          <p role="status" className="flex items-center gap-2 text-muted">
+            <span
+              className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-border border-t-primary"
+              aria-hidden="true"
+            />
+            {t.common.saving}
+          </p>
+        )}
       </div>
       {error && (
-        <p role="alert" className="mb-4 rounded-lg border border-danger/30 bg-red-50 px-3 py-2 text-sm text-danger">
+        <p
+          role="alert"
+          className="mb-4 rounded-field bg-danger-container px-3.5 py-2.5 text-sm font-medium text-danger"
+        >
           {error}
         </p>
       )}
       {message && (
-        <p role="status" className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+        <p
+          role="status"
+          className="mb-4 rounded-field bg-success-container px-3.5 py-2.5 text-sm font-medium text-success"
+        >
           {message}
         </p>
       )}

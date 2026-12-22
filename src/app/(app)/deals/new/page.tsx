@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { DealForm } from "@/components/deals/DealForm";
 import { Card } from "@/components/ui/Card";
+import { buttonStyles } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { createDealAction } from "@/lib/actions/deals";
 import { requireUser } from "@/lib/auth";
@@ -32,7 +34,8 @@ export default async function NewDealPage() {
       <PageHeader
         title={t.deals.createTitle}
         actions={
-          <Link href="/deals" className="text-sm text-primary hover:underline">
+          <Link href="/deals" className={buttonStyles("ghost")}>
+            <Icon name="arrowLeft" className="h-4 w-4" />
             {t.deals.backToList}
           </Link>
         }

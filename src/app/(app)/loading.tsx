@@ -5,7 +5,7 @@ export default async function AppLoading() {
   const t = getDictionary(await getLocale());
 
   return (
-    <div className="rounded-lg border border-border bg-surface">
+    <div className="rounded-card bg-surface">
       <LoadingBlock label={t.common.loading} />
     </div>
   );
