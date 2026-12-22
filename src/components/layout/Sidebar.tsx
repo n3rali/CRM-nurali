@@ -60,10 +60,10 @@ export function Sidebar({
         href={item.href}
         onClick={onClose}
         aria-current={active ? "page" : undefined}
-        className={`flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
+        className={`flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-all ${
           active
-            ? "bg-primary-container font-semibold text-on-primary-container"
-            : "text-foreground/80 hover:bg-surface-low hover:text-foreground"
+            ? "bg-white/80 font-semibold text-primary shadow-[0_4px_14px_rgba(9,54,60,0.09),inset_0_1px_0_rgba(255,255,255,0.95)]"
+            : "text-foreground/80 hover:bg-white/45 hover:text-foreground"
         }`}
       >
         <Icon name={item.icon} className="h-5 w-5 shrink-0" />
@@ -84,7 +84,7 @@ export function Sidebar({
       )}
       <aside
         aria-label={dictionary.common.menu}
-        className={`fixed inset-y-0 left-0 z-40 flex w-[268px] flex-col border-r border-border/70 bg-surface p-4 transition-transform duration-200 ease-out md:sticky md:top-0 md:h-screen md:shrink-0 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-[268px] flex-col p-4 transition-transform duration-200 ease-out md:sticky md:top-3 md:m-3 md:mr-0 md:h-[calc(100vh-1.5rem)] md:shrink-0 md:translate-x-0 md:rounded-[1.75rem] glass-panel ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -103,7 +103,7 @@ export function Sidebar({
             type="button"
             onClick={onClose}
             aria-label={dictionary.common.close}
-            className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:bg-surface-low hover:text-foreground md:hidden"
+            className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:bg-white/55 hover:text-foreground md:hidden"
           >
             <Icon name="close" className="h-5 w-5" />
           </button>

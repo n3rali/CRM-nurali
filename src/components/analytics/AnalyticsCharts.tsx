@@ -49,13 +49,13 @@ function ChartCard({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-card bg-surface p-5 md:p-6">
+    <section className="glass-panel rounded-card p-5 md:p-6">
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold tracking-tight text-foreground">{title}</h2>
           <p className="mt-1 text-xs text-muted">{subtitle}</p>
         </div>
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface-low text-primary">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/65 text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(9,54,60,0.07)]">
           <Icon name={icon} className="h-5 w-5" />
         </span>
       </div>

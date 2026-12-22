@@ -22,7 +22,7 @@ export function AppShell({
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen">
       <Sidebar
         dictionary={dictionary}
         isAdmin={isAdmin}

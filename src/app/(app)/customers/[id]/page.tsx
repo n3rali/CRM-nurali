@@ -144,7 +144,7 @@ export default async function CustomerDetailsPage({
                 </thead>
                 <tbody className="divide-y divide-border/70">
                   {deals.map((deal) => (
-                    <tr key={deal.id} className="transition-colors hover:bg-surface-low/50">
+                    <tr key={deal.id} className="transition-colors hover:bg-white/45">
                       <td className="py-3.5 pr-4 font-medium">
                         <Link
                           href={`/deals/${deal.id}/edit`}
@@ -182,7 +182,7 @@ export default async function CustomerDetailsPage({
             submitLabel={t.customers.addInteraction}
             pendingLabel={t.common.saving}
             resetOnSuccess
-            className="mb-6 space-y-3 rounded-card bg-surface-low p-4"
+            className="glass-tile mb-6 space-y-3 rounded-card p-4"
           >
             <input type="hidden" name="customerId" value={customer.id} />
             <div className="max-w-xs">

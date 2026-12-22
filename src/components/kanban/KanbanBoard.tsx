@@ -49,7 +49,7 @@ function KanbanCard({
     <div
       ref={setNodeRef}
       style={style}
-      className={`rounded-card border border-border/60 bg-surface p-3.5 shadow-[0_1px_2px_rgba(21,33,31,0.05)] transition-shadow ${
+      className={`glass-panel rounded-card p-3.5 transition-shadow ${
         isDragging ? "relative z-50 opacity-95 shadow-lg" : "hover:shadow-md"
       }`}
     >
@@ -60,7 +60,7 @@ function KanbanCard({
           {...attributes}
           {...listeners}
           aria-label={`${t.kanban.hint}: ${deal.title}`}
-          className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted transition-colors hover:bg-surface-low hover:text-foreground active:cursor-grabbing"
+          className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted transition-colors hover:bg-white/60 hover:text-foreground active:cursor-grabbing"
         >
           <Icon name="grip" className="h-4 w-4" />
         </button>
@@ -76,7 +76,7 @@ function KanbanCard({
         aria-label={`${t.deals.status}: ${deal.title}`}
         value={deal.status}
         onChange={(event) => onMove(deal.id, event.target.value as DealStatus)}
-        className="mt-3 h-8 w-full cursor-pointer rounded-lg bg-surface-low px-2.5 text-xs font-medium text-foreground outline-none transition-colors hover:bg-surface-high focus:ring-2 focus:ring-primary/40"
+        className="glass-input mt-3 h-8 w-full cursor-pointer rounded-lg px-2.5 text-xs font-medium text-foreground outline-none transition-colors hover:bg-white/75 focus:ring-2 focus:ring-primary/40"
       >
         {DEAL_STATUSES.map((status) => (
           <option key={status} value={status}>
@@ -106,8 +106,8 @@ function KanbanColumn({
   return (
     <section
       ref={setNodeRef}
-      className={`w-[280px] shrink-0 rounded-card p-3 transition-colors xl:w-auto xl:flex-1 ${
-        isOver ? "bg-primary-container/60 ring-2 ring-primary/40" : "bg-surface-low/70"
+      className={`glass-tile w-[280px] shrink-0 rounded-card p-3 transition-colors xl:w-auto xl:flex-1 ${
+        isOver ? "bg-primary-container/60 ring-2 ring-primary/40" : ""
       }`}
     >
       <div className="mb-3 flex items-center justify-between gap-2 px-1 pt-1">
@@ -118,7 +118,7 @@ function KanbanColumn({
           />
           {t.dealStatus[status]}
         </h2>
-        <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted">
+        <span className="rounded-full bg-white/70 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
           {deals.length}
         </span>
       </div>

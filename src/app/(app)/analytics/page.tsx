@@ -159,7 +159,7 @@ export default async function AnalyticsPage() {
                 </thead>
                 <tbody className="divide-y divide-border/70">
                   {managers.map((manager) => (
-                    <tr key={manager.name} className="transition-colors hover:bg-surface-low/60">
+                    <tr key={manager.name} className="transition-colors hover:bg-white/40">
                       <td className="py-3 pr-4 font-medium text-foreground">{manager.name}</td>
                       <td className="py-3 pr-4 text-right tabular-nums">{manager.deals}</td>
                       <td className="py-3 pr-4 text-right tabular-nums">{manager.active}</td>

@@ -11,8 +11,8 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
   const points = [t.auth.heroPoint1, t.auth.heroPoint2, t.auth.heroPoint3];
 
   return (
-    <div className="min-h-screen bg-background lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <aside className="hidden bg-primary p-10 text-primary-foreground lg:flex lg:flex-col lg:justify-between xl:p-14">
+    <div className="min-h-screen lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+      <aside className="glass-hero hidden p-10 text-primary-foreground lg:flex lg:flex-col lg:justify-between xl:p-14">
         <div className="flex items-center gap-3">
           <BrandMark onPrimary className="h-11 w-11" />
           <span className="text-lg font-semibold tracking-tight">{t.common.appName}</span>
@@ -58,7 +58,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
         </div>
 
         <div className="flex flex-1 items-center justify-center px-4 pb-10 md:px-8">
-          <div className="w-full max-w-md rounded-card border border-border/70 bg-surface p-6 shadow-[0_1px_2px_rgba(21,33,31,0.04)] md:p-8">
+          <div className="glass-panel w-full max-w-md rounded-card p-6 md:p-8">
             {children}
           </div>
         </div>

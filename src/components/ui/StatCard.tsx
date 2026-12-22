@@ -12,11 +12,11 @@ export function StatCard({
   icon?: IconName;
 }) {
   return (
-    <div className="rounded-card bg-surface-low p-5">
+    <div className="glass-tile rounded-card p-5">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-medium text-muted">{label}</p>
         {icon && (
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface text-primary">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/65 text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(9,54,60,0.07)]">
             <Icon name={icon} className="h-5 w-5" />
           </span>
         )}

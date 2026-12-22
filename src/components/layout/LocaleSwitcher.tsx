@@ -15,15 +15,15 @@ export function LocaleSwitcher({ locale, label }: { locale: Locale; label: strin
     <div
       role="group"
       aria-label={label}
-      className="flex items-center gap-0.5 rounded-full border border-border/70 bg-surface-low p-1 text-xs font-semibold"
+      className="glass-input flex items-center gap-0.5 rounded-full p-1 text-xs font-semibold"
     >
       <button
         type="button"
         aria-pressed={locale === "kk"}
         onClick={() => change("kk")}
-        className={`h-8 cursor-pointer rounded-full px-2.5 transition-colors ${
+        className={`h-8 cursor-pointer rounded-full px-2.5 transition-all ${
           locale === "kk"
-            ? "bg-surface text-foreground shadow-sm"
+            ? "bg-white/90 text-foreground shadow-[0_2px_8px_rgba(9,54,60,0.1),inset_0_1px_0_#fff]"
             : "text-muted hover:text-foreground"
         }`}
       >
@@ -33,9 +33,9 @@ export function LocaleSwitcher({ locale, label }: { locale: Locale; label: strin
         type="button"
         aria-pressed={locale === "ru"}
         onClick={() => change("ru")}
-        className={`h-8 cursor-pointer rounded-full px-2.5 transition-colors ${
+        className={`h-8 cursor-pointer rounded-full px-2.5 transition-all ${
           locale === "ru"
-            ? "bg-surface text-foreground shadow-sm"
+            ? "bg-white/90 text-foreground shadow-[0_2px_8px_rgba(9,54,60,0.1),inset_0_1px_0_#fff]"
             : "text-muted hover:text-foreground"
         }`}
       >

@@ -30,21 +30,21 @@ export function Header({
   const displayName = profile.full_name || profile.email;
 
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-border/70 bg-surface/90 px-4 py-3 backdrop-blur md:px-6 lg:px-8">
+    <header className="glass-panel sticky top-3 z-20 mx-4 mt-3 flex items-center justify-between gap-3 rounded-full px-4 py-2.5 md:mx-6 lg:mx-8">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onMenuClick}
           aria-label={dictionary.common.openMenu}
           aria-expanded={menuOpen}
-          className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full text-foreground transition-colors hover:bg-surface-low md:hidden"
+          className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full text-foreground transition-colors hover:bg-white/55 md:hidden"
         >
           <Icon name="menu" className="h-5 w-5" />
         </button>
         <div className="hidden min-w-0 items-center gap-3 md:flex">
           <span
             aria-hidden="true"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-container text-sm font-semibold text-on-primary-container"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0b8390] to-[#00545e] text-sm font-semibold text-white shadow-[0_4px_12px_rgba(0,84,94,0.25),inset_0_1px_0_rgba(255,255,255,0.4)]"
           >
             {initials(profile.full_name, profile.email)}
           </span>

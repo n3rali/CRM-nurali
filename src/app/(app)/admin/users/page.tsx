@@ -47,7 +47,7 @@ export default async function AdminUsersPage() {
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-border bg-surface-low/70 text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-white/55 bg-white/35 text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-3 py-3 font-medium">{t.admin.user}</th>
                 <th className="px-3 py-3 font-medium">{t.admin.email}</th>
@@ -60,7 +60,7 @@ export default async function AdminUsersPage() {
               {users.map((item) => {
                 const isSelf = item.id === user.id;
                 return (
-                  <tr key={item.id} className="align-top transition-colors hover:bg-surface-low/40">
+                  <tr key={item.id} className="align-top transition-colors hover:bg-white/40">
                     <td className="px-3 py-3.5 font-medium">
                       {item.full_name || "—"}
                       {isSelf && (

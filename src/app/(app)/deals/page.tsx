@@ -60,7 +60,7 @@ export default async function DealsPage({
         }
       />
 
-      <form className="mb-4 flex flex-wrap items-end gap-3 rounded-card bg-surface p-4 md:p-5">
+      <form className="glass-panel mb-4 flex flex-wrap items-end gap-3 rounded-card p-4 md:p-5">
         <div className="w-full space-y-1.5 sm:w-52">
           <label htmlFor="status" className="text-sm font-medium text-foreground">
             {t.deals.filterStatus}
@@ -107,10 +107,10 @@ export default async function DealsPage({
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-card bg-surface">
+        <div className="glass-panel overflow-hidden rounded-card">
           <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-border bg-surface-low/70 text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-white/55 bg-white/35 text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{t.deals.name}</th>
                 <th className="px-4 py-3 font-medium">{t.deals.customer}</th>
@@ -123,7 +123,7 @@ export default async function DealsPage({
             </thead>
             <tbody className="divide-y divide-border/70">
               {deals.map((deal) => (
-                <tr key={deal.id} className="transition-colors hover:bg-surface-low/50">
+                <tr key={deal.id} className="transition-colors hover:bg-white/45">
                   <td className="px-4 py-3.5 font-medium text-foreground">{deal.title}</td>
                   <td className="px-4 py-3.5 text-muted">{deal.customers?.full_name ?? "—"}</td>
                   <td className="px-4 py-3.5 text-muted">

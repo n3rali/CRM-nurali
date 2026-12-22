@@ -97,7 +97,7 @@ export default async function DashboardPage() {
       />
 
       <div className="mb-6 grid gap-4 lg:grid-cols-12">
-        <section className="rounded-card bg-primary p-6 text-primary-foreground lg:col-span-8 md:p-8">
+        <section className="glass-hero rounded-card p-6 text-primary-foreground lg:col-span-8 md:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-white/80">{t.dashboard.pipelineValue}</p>

@@ -198,8 +198,8 @@ export default async function SimulationPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-start gap-3 rounded-card bg-primary-container p-4 text-on-primary-container md:p-5">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface text-primary">
+      <div className="glass-panel mb-4 flex flex-wrap items-start gap-3 rounded-card p-4 md:p-5 text-on-primary-container">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0b8390] to-[#00545e] text-white shadow-[0_4px_12px_rgba(0,84,94,0.25),inset_0_1px_0_rgba(255,255,255,0.4)]">
           <Icon name="simulation" className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -258,7 +258,7 @@ export default async function SimulationPage() {
             </thead>
             <tbody className="divide-y divide-border/70">
               {demoDeals.map((deal) => (
-                <tr key={deal.title} className="transition-colors hover:bg-surface-low/50">
+                <tr key={deal.title} className="transition-colors hover:bg-white/45">
                   <td className="py-3 pr-4 font-medium text-foreground">{deal.title}</td>
                   <td className="py-3 pr-4 text-muted">{deal.customer}</td>
                   <td className="py-3 pr-4 text-muted">{deal.manager}</td>
@@ -288,7 +288,7 @@ export default async function SimulationPage() {
             return (
               <section
                 key={status}
-                className="w-[230px] shrink-0 rounded-card bg-surface-low/70 p-3 xl:w-auto xl:flex-1"
+                className="glass-tile w-[230px] shrink-0 rounded-card p-3 xl:w-auto xl:flex-1"
               >
                 <div className="mb-3 flex items-center justify-between gap-2 px-1 pt-1">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
@@ -298,7 +298,7 @@ export default async function SimulationPage() {
                     />
                     {t.dealStatus[status]}
                   </h3>
-                  <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted">
+                  <span className="rounded-full bg-white/70 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted">
                     {columnDeals.length}
                   </span>
                 </div>
@@ -311,7 +311,7 @@ export default async function SimulationPage() {
                     columnDeals.map((deal) => (
                       <div
                         key={deal.title}
-                        className="rounded-card border border-border/60 bg-surface p-3"
+                        className="glass-panel rounded-card p-3"
                       >
                         <p className="text-sm font-semibold leading-snug text-foreground">
                           {deal.title}
