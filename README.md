@@ -67,7 +67,7 @@ supabase/migrations/20261222000001_add_employee_role.sql
 
 және **Run** түймесін басыңыз. Миграция enum-дар, бес кесте, индекстер, триггерлер, көмекші функциялар, RLS саясаттары және гранттар жасайды. Оны қайта іске қосу қауіпсіз.
 
-> **Ағымдағы күй:** бастапқы миграция бұлттық Supabase жобасына `njyecmalqoejorzccvxr` қолданылған (5 кесте, RLS қосулы, 18 саясат, 8 триггер). `employee` рөлін тағайындау алдында `20261222000001_add_employee_role.sql` файлын SQL Editor ішінде бір рет қолданыңыз. Vercel өндірістік деплойы GitHub `main` тармағынан жасалады.
+> **Ағымдағы күй:** екі миграция да бұлттық Supabase жобасына `njyecmalqoejorzccvxr` қолданылған: 5 кесте, RLS қосулы, барлық саясаттар, `user_role` ішінде `employee` мәні бар. Vercel өндірістік деплойы GitHub `main` тармағынан жасалады.
 
 #### 2. Алғашқы әкімшіні жасау
 
@@ -234,7 +234,7 @@ supabase/migrations/20261222000001_add_employee_role.sql
 
 and click **Run**. The migration creates enums, five tables, indexes, triggers, helper functions, RLS policies, and grants. It is safe to re-run.
 
-> **Current status:** the initial migration is already applied to the cloud Supabase project `njyecmalqoejorzccvxr` (5 tables, RLS enabled, 18 policies, 8 triggers). Run `20261222000001_add_employee_role.sql` once in the SQL Editor before assigning the `employee` role. Vercel production deploys from GitHub `main`.
+> **Current status:** both migrations are applied to the cloud Supabase project `njyecmalqoejorzccvxr`: 5 tables, RLS enabled, all policies in place, and `employee` present in `user_role`. Vercel production deploys from GitHub `main`.
 
 #### 2. Create the first administrator
 
@@ -401,7 +401,7 @@ supabase/migrations/20261222000001_add_employee_role.sql
 
 и нажмите **Run**. Миграция создаёт enum-типы, пять таблиц, индексы, триггеры, вспомогательные функции, политики RLS и права доступа. Её безопасно запускать повторно.
 
-> **Текущий статус:** начальная миграция уже применена к облачному проекту Supabase `njyecmalqoejorzccvxr` (5 таблиц, RLS включён, 18 политик, 8 триггеров). Перед назначением роли `employee` один раз выполните `20261222000001_add_employee_role.sql` в SQL Editor. Production-деплой Vercel выполняется из ветки GitHub `main`.
+> **Текущий статус:** обе миграции применены к облачному проекту Supabase `njyecmalqoejorzccvxr`: 5 таблиц, RLS включён, все политики на месте, в `user_role` есть значение `employee`. Production-деплой Vercel выполняется из ветки GitHub `main`.
 
 #### 2. Создайте первого администратора
 
