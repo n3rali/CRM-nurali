@@ -11,7 +11,7 @@ export default async function RegisterPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t.auth.register}</h1>
+        <h1 className="text-[1.75rem] font-semibold tracking-[-0.03em] text-foreground">{t.auth.register}</h1>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.auth.registerDescription}</p>
       </div>
       <ActionForm

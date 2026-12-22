@@ -13,9 +13,9 @@ export function EmptyState({
 }) {
   return (
     <div
-      className={`glass-tile flex flex-col items-center justify-center rounded-card border-dashed px-6 py-10 text-center ${className}`}
+      className={`empty-state ${className}`}
     >
-      <span className="grid h-12 w-12 place-items-center rounded-full bg-white/65 text-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+      <span className="grid h-12 w-12 place-items-center rounded-full border border-white/80 bg-surface text-muted shadow-[0_8px_20px_-16px_rgba(21,31,24,0.4)]">
         <svg
           viewBox="0 0 24 24"
           fill="none"

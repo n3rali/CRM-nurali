@@ -37,7 +37,7 @@ export function AppShell({
           menuOpen={menuOpen}
           onMenuClick={() => setMenuOpen(true)}
         />
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 md:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pb-8 pt-2 md:px-6 lg:px-8">
           {children}
         </main>
       </div>

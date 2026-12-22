@@ -58,9 +58,9 @@ export default async function CustomersPage({
         }
       />
 
-      <form className="glass-panel mb-4 flex flex-wrap items-end gap-3 rounded-card p-4 md:p-5">
+      <form className="panel mb-4 flex flex-wrap items-end gap-3 rounded-card p-4 md:p-5">
         <div className="min-w-[220px] flex-1 space-y-1.5">
-          <label htmlFor="q" className="text-sm font-medium text-foreground">
+          <label htmlFor="q" className="text-[11px] font-bold uppercase tracking-[0.09em] text-muted">
             {t.common.search}
           </label>
           <div className="relative">
@@ -78,7 +78,7 @@ export default async function CustomersPage({
           </div>
         </div>
         <div className="w-full space-y-1.5 sm:w-48">
-          <label htmlFor="type" className="text-sm font-medium text-foreground">
+          <label htmlFor="type" className="text-[11px] font-bold uppercase tracking-[0.09em] text-muted">
             {t.customers.filterType}
           </label>
           <Select id="type" name="type" defaultValue={type}>
@@ -110,10 +110,10 @@ export default async function CustomersPage({
           }
         />
       ) : (
-        <div className="glass-panel overflow-hidden rounded-card">
+        <div className="panel overflow-hidden rounded-card">
           <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-white/55 bg-white/35 text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-border bg-surface-low/70 text-[11px] uppercase tracking-[0.09em] text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{t.customers.name}</th>
                 <th className="px-4 py-3 font-medium">{t.customers.type}</th>
@@ -125,7 +125,7 @@ export default async function CustomersPage({
             </thead>
             <tbody className="divide-y divide-border/70">
               {customers.map((customer) => (
-                <tr key={customer.id} className="transition-colors hover:bg-white/45">
+                <tr key={customer.id} className="transition-colors hover:bg-white/60">
                   <td className="px-4 py-3.5 font-medium">
                     <Link
                       href={`/customers/${customer.id}`}

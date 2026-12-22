@@ -15,26 +15,18 @@ import { useState, useTransition } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { updateDealStatusAction } from "@/lib/actions/deals";
 import { formatMoney } from "@/lib/format";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/i18n";
 import { DEAL_STATUSES, type Deal, type DealStatus } from "@/lib/types";
 
-const statusDot: Record<DealStatus, string> = {
-  new: "bg-info",
-  in_progress: "bg-warning",
-  negotiation: "bg-violet",
-  completed: "bg-success",
-  cancelled: "bg-danger",
-};
+import { dealStatusDot as statusDot } from "@/components/ui/StatusBadge";
 
 function KanbanCard({
   deal,
   dictionary: t,
-  locale,
   onMove,
 }: {
   deal: Deal;
   dictionary: Dictionary;
-  locale: Locale;
   onMove: (id: string, status: DealStatus) => void;
 }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
@@ -49,7 +41,7 @@ function KanbanCard({
     <div
       ref={setNodeRef}
       style={style}
-      className={`glass-panel rounded-card p-3.5 transition-shadow ${
+      className={`panel rounded-2xl p-3.5 transition-shadow ${
         isDragging ? "relative z-50 opacity-95 shadow-lg" : "hover:shadow-md"
       }`}
     >
@@ -60,14 +52,14 @@ function KanbanCard({
           {...attributes}
           {...listeners}
           aria-label={`${t.kanban.hint}: ${deal.title}`}
-          className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted transition-colors hover:bg-white/60 hover:text-foreground active:cursor-grabbing"
+          className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted transition-colors hover:bg-surface-low hover:text-foreground active:cursor-grabbing"
         >
           <Icon name="grip" className="h-4 w-4" />
         </button>
       </div>
       <p className="mt-1.5 text-xs text-muted">{deal.customers?.full_name ?? "—"}</p>
       <p className="mt-2.5 text-base font-semibold tabular-nums tracking-tight text-foreground">
-        {formatMoney(Number(deal.amount), locale)}
+        {formatMoney(Number(deal.amount))}
       </p>
       <p className="mt-1 text-xs text-muted">
         {deal.profiles?.full_name || deal.profiles?.email || "—"}
@@ -76,7 +68,7 @@ function KanbanCard({
         aria-label={`${t.deals.status}: ${deal.title}`}
         value={deal.status}
         onChange={(event) => onMove(deal.id, event.target.value as DealStatus)}
-        className="glass-input mt-3 h-8 w-full cursor-pointer rounded-lg px-2.5 text-xs font-medium text-foreground outline-none transition-colors hover:bg-white/75 focus:ring-2 focus:ring-primary/40"
+        className="field mt-3 h-8 cursor-pointer rounded-lg px-2.5 text-xs font-medium"
       >
         {DEAL_STATUSES.map((status) => (
           <option key={status} value={status}>
@@ -91,13 +83,11 @@ function KanbanCard({
 function KanbanColumn({
   status,
   dictionary: t,
-  locale,
   deals,
   onMove,
 }: {
   status: DealStatus;
   dictionary: Dictionary;
-  locale: Locale;
   deals: Deal[];
   onMove: (id: string, status: DealStatus) => void;
 }) {
@@ -106,8 +96,8 @@ function KanbanColumn({
   return (
     <section
       ref={setNodeRef}
-      className={`glass-tile w-[280px] shrink-0 rounded-card p-3 transition-colors xl:w-auto xl:flex-1 ${
-        isOver ? "bg-primary-container/60 ring-2 ring-primary/40" : ""
+      className={`w-[280px] shrink-0 rounded-card border border-white/70 p-3 transition-colors xl:w-auto xl:flex-1 ${
+        isOver ? "bg-accent-soft/70 ring-2 ring-accent" : "bg-white/40"
       }`}
     >
       <div className="mb-3 flex items-center justify-between gap-2 px-1 pt-1">
@@ -118,7 +108,7 @@ function KanbanColumn({
           />
           {t.dealStatus[status]}
         </h2>
-        <span className="rounded-full bg-white/70 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+        <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-bold tabular-nums text-muted">
           {deals.length}
         </span>
       </div>
@@ -133,7 +123,6 @@ function KanbanColumn({
               key={deal.id}
               deal={deal}
               dictionary={t}
-              locale={locale}
               onMove={onMove}
             />
           ))
@@ -146,11 +135,9 @@ function KanbanColumn({
 export function KanbanBoard({
   deals,
   dictionary: t,
-  locale,
 }: {
   deals: Deal[];
   dictionary: Dictionary;
-  locale: Locale;
 }) {
   const [items, setItems] = useState(deals);
   const [error, setError] = useState<string | null>(null);
@@ -222,6 +209,7 @@ export function KanbanBoard({
         </p>
       )}
       <DndContext
+        id="crm-kanban"
         sensors={sensors}
         collisionDetection={closestCorners}
         onDragEnd={handleDragEnd}
@@ -232,7 +220,6 @@ export function KanbanBoard({
               key={status}
               status={status}
               dictionary={t}
-              locale={locale}
               deals={items.filter((deal) => deal.status === status)}
               onMove={moveDeal}
             />

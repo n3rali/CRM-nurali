@@ -9,12 +9,12 @@ export type BadgeTone =
   | "purple";
 
 const tones: Record<BadgeTone, string> = {
-  neutral: "bg-surface-high/85 text-foreground",
-  info: "bg-info-container/85 text-info",
-  warning: "bg-warning-container/85 text-warning",
-  success: "bg-success-container/85 text-success",
-  danger: "bg-danger-container/85 text-danger",
-  purple: "bg-violet-container/85 text-violet",
+  neutral: "bg-surface-high text-foreground/75",
+  info: "bg-info-container text-info",
+  warning: "bg-warning-container text-warning",
+  success: "bg-success-container text-success",
+  danger: "bg-danger-container text-danger",
+  purple: "bg-violet-container text-violet",
 };
 
 export function Badge({
@@ -28,7 +28,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/55 px-2.5 py-1 text-xs font-medium leading-none shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] backdrop-blur-md ${tones[tone]}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold leading-none tracking-[0.01em] ${tones[tone]}`}
     >
       {dot && <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />}
       {children}

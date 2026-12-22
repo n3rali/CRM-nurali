@@ -36,7 +36,7 @@ export default function ErrorPage({
 
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
-      <div className="glass-panel w-full max-w-md rounded-card p-8 text-center">
+      <div className="panel w-full max-w-md rounded-[2rem] p-8 text-center">
         <BrandMark className="mx-auto h-12 w-12" />
         <h1 className="mt-5 text-xl font-semibold tracking-tight text-foreground">
           {t.common.errorTitle}

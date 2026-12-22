@@ -7,8 +7,8 @@ export default async function NotFound() {
 
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
-      <div className="glass-panel w-full max-w-md rounded-card p-8 text-center">
-        <p className="text-6xl font-semibold tracking-tight text-primary">404</p>
+      <div className="panel w-full max-w-md rounded-[2rem] p-8 text-center">
+        <p className="num-dots text-6xl font-extrabold tracking-[-0.04em]">404</p>
         <h1 className="mt-4 text-xl font-semibold tracking-tight text-foreground">
           {t.common.notFoundTitle}
         </h1>

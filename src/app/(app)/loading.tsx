@@ -5,7 +5,7 @@ export default async function AppLoading() {
   const t = getDictionary(await getLocale());
 
   return (
-    <div className="glass-panel rounded-card">
+    <div className="panel rounded-card">
       <LoadingBlock label={t.common.loading} />
     </div>
   );

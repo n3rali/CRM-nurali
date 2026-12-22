@@ -6,7 +6,11 @@ import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatCard } from "@/components/ui/StatCard";
-import { DealStatusBadge, PriorityBadge } from "@/components/ui/StatusBadge";
+import {
+  DealStatusBadge,
+  PriorityBadge,
+  dealStatusDot as statusDot,
+} from "@/components/ui/StatusBadge";
 import { requireUser } from "@/lib/auth";
 import { formatDate, formatMoney } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
@@ -18,14 +22,6 @@ import {
   type InteractionType,
   type TaskPriority,
 } from "@/lib/types";
-
-const statusDot: Record<DealStatus, string> = {
-  new: "bg-info",
-  in_progress: "bg-warning",
-  negotiation: "bg-violet",
-  completed: "bg-success",
-  cancelled: "bg-danger",
-};
 
 const interactionTone: Record<InteractionType, "info" | "purple" | "neutral" | "success"> = {
   call: "info",
@@ -163,7 +159,7 @@ export default async function SimulationPage() {
       : "—";
   const averageDealValue =
     completedDeals.length > 0
-      ? formatMoney(completedValue / completedDeals.length, locale)
+      ? formatMoney(completedValue / completedDeals.length)
       : "—";
 
   const monthly: MonthlySale[] = [
@@ -198,8 +194,8 @@ export default async function SimulationPage() {
         }
       />
 
-      <div className="glass-panel mb-4 flex flex-wrap items-start gap-3 rounded-card p-4 md:p-5 text-on-primary-container">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0b8390] to-[#00545e] text-white shadow-[0_4px_12px_rgba(0,84,94,0.25),inset_0_1px_0_rgba(255,255,255,0.4)]">
+      <div className="panel mb-4 flex flex-wrap items-start gap-3 rounded-card p-4 md:p-5">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-accent">
           <Icon name="simulation" className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -222,7 +218,7 @@ export default async function SimulationPage() {
         />
         <StatCard
           label={t.analytics.activeDealsValue}
-          value={formatMoney(activeValue, locale)}
+          value={formatMoney(activeValue)}
           icon="wallet"
         />
         <StatCard
@@ -237,11 +233,10 @@ export default async function SimulationPage() {
         monthly={monthly}
         statusData={statusData}
         dictionary={t}
-        locale={locale}
       />
 
       <Card className="mt-4">
-        <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+        <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
           {t.simulation.dealsSection}
         </h2>
         <div className="overflow-x-auto">
@@ -258,12 +253,12 @@ export default async function SimulationPage() {
             </thead>
             <tbody className="divide-y divide-border/70">
               {demoDeals.map((deal) => (
-                <tr key={deal.title} className="transition-colors hover:bg-white/45">
+                <tr key={deal.title} className="transition-colors hover:bg-white/60">
                   <td className="py-3 pr-4 font-medium text-foreground">{deal.title}</td>
                   <td className="py-3 pr-4 text-muted">{deal.customer}</td>
                   <td className="py-3 pr-4 text-muted">{deal.manager}</td>
                   <td className="whitespace-nowrap py-3 pr-4 font-semibold tabular-nums">
-                    {formatMoney(deal.amount, locale)}
+                    {formatMoney(deal.amount)}
                   </td>
                   <td className="py-3 pr-4">
                     <DealStatusBadge status={deal.status} dictionary={t} />
@@ -279,7 +274,7 @@ export default async function SimulationPage() {
       </Card>
 
       <Card className="mt-4">
-        <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+        <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
           {t.simulation.kanbanSection}
         </h2>
         <div className="flex gap-3 overflow-x-auto pb-1">
@@ -288,7 +283,7 @@ export default async function SimulationPage() {
             return (
               <section
                 key={status}
-                className="glass-tile w-[230px] shrink-0 rounded-card p-3 xl:w-auto xl:flex-1"
+                className="w-[230px] shrink-0 rounded-card border border-white/70 bg-white/45 p-3 xl:w-auto xl:flex-1"
               >
                 <div className="mb-3 flex items-center justify-between gap-2 px-1 pt-1">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
@@ -298,7 +293,7 @@ export default async function SimulationPage() {
                     />
                     {t.dealStatus[status]}
                   </h3>
-                  <span className="rounded-full bg-white/70 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted">
+                  <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-bold tabular-nums text-muted">
                     {columnDeals.length}
                   </span>
                 </div>
@@ -311,14 +306,14 @@ export default async function SimulationPage() {
                     columnDeals.map((deal) => (
                       <div
                         key={deal.title}
-                        className="glass-panel rounded-card p-3"
+                        className="panel rounded-2xl p-3"
                       >
                         <p className="text-sm font-semibold leading-snug text-foreground">
                           {deal.title}
                         </p>
                         <p className="mt-1 text-xs text-muted">{deal.customer}</p>
                         <p className="mt-2 text-sm font-semibold tabular-nums text-foreground">
-                          {formatMoney(deal.amount, locale)}
+                          {formatMoney(deal.amount)}
                         </p>
                         <p className="mt-0.5 text-xs text-muted">{deal.manager}</p>
                       </div>
@@ -333,7 +328,7 @@ export default async function SimulationPage() {
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
         <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+          <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
             {t.simulation.tasksSection}
           </h2>
           <ul className="divide-y divide-border/70">
@@ -360,7 +355,7 @@ export default async function SimulationPage() {
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+          <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
             {t.simulation.customersSection}
           </h2>
           <div className="overflow-x-auto">
@@ -392,7 +387,7 @@ export default async function SimulationPage() {
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
         <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+          <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
             {t.simulation.managersSection}
           </h2>
           <div className="overflow-x-auto">
@@ -416,7 +411,7 @@ export default async function SimulationPage() {
                     <td className="py-3 pr-4 text-right tabular-nums">{manager.active}</td>
                     <td className="py-3 pr-4 text-right tabular-nums">{manager.completed}</td>
                     <td className="py-3 text-right font-semibold tabular-nums">
-                      {formatMoney(manager.total, locale)}
+                      {formatMoney(manager.total)}
                     </td>
                   </tr>
                 ))}
@@ -426,14 +421,14 @@ export default async function SimulationPage() {
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+          <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
             {t.simulation.interactionsSection}
           </h2>
           <ol className="space-y-5">
             {demoInteractions.map((interaction, index) => (
-              <li key={interaction.date} className="relative border-l-2 border-primary/25 pl-4">
+              <li key={interaction.date} className="relative border-l-2 border-border pl-4">
                 <span
-                  className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-primary"
+                  className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-primary ring-4 ring-accent-soft"
                   aria-hidden="true"
                 />
                 <div className="flex flex-wrap items-center gap-2 text-xs">

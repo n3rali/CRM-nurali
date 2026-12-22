@@ -15,12 +15,13 @@ export function formatDateTime(value: string | null | undefined, locale: Locale)
   }).format(new Date(value));
 }
 
-export function formatMoney(value: number, locale: Locale) {
-  return new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "kk-KZ", {
-    style: "currency",
-    currency: "KZT",
-    maximumFractionDigits: 0,
-  }).format(value);
+export function formatMoney(value: number) {
+  // Deterministic grouping avoids server/client ICU differences for kk-KZ currency.
+  const rounded = Math.round(value);
+  const grouped = Math.abs(rounded)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+  return `${rounded < 0 ? "-" : ""}${grouped}\u00A0₸`;
 }
 
 export function toDateTimeLocal(value: string | null | undefined) {

@@ -83,9 +83,9 @@ export default async function TasksPage({
         }
       />
 
-      <form className="glass-panel mb-4 flex flex-wrap items-end gap-3 rounded-card p-4 md:p-5">
+      <form className="panel mb-4 flex flex-wrap items-end gap-3 rounded-card p-4 md:p-5">
         <div className="w-full space-y-1.5 sm:w-48">
-          <label htmlFor="status" className="text-sm font-medium text-foreground">
+          <label htmlFor="status" className="text-[11px] font-bold uppercase tracking-[0.09em] text-muted">
             {t.tasks.filterStatus}
           </label>
           <Select id="status" name="status" defaultValue={status}>
@@ -96,7 +96,7 @@ export default async function TasksPage({
           </Select>
         </div>
         <div className="w-full space-y-1.5 sm:w-48">
-          <label htmlFor="priority" className="text-sm font-medium text-foreground">
+          <label htmlFor="priority" className="text-[11px] font-bold uppercase tracking-[0.09em] text-muted">
             {t.tasks.filterPriority}
           </label>
           <Select id="priority" name="priority" defaultValue={priority}>
@@ -110,7 +110,7 @@ export default async function TasksPage({
         </div>
         {isAdmin && (
           <div className="min-w-[200px] flex-1 space-y-1.5">
-            <label htmlFor="assignee" className="text-sm font-medium text-foreground">
+            <label htmlFor="assignee" className="text-[11px] font-bold uppercase tracking-[0.09em] text-muted">
               {t.tasks.filterAssignee}
             </label>
             <Select id="assignee" name="assignee" defaultValue={assigneeId}>
@@ -143,10 +143,10 @@ export default async function TasksPage({
           }
         />
       ) : (
-        <div className="glass-panel overflow-hidden rounded-card">
+        <div className="panel overflow-hidden rounded-card">
           <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-white/55 bg-white/35 text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-border bg-surface-low/70 text-[11px] uppercase tracking-[0.09em] text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{t.tasks.name}</th>
                 <th className="px-4 py-3 font-medium">{t.tasks.assignee}</th>
@@ -160,7 +160,7 @@ export default async function TasksPage({
               {tasks.map((task) => {
                 const overdue = isOverdue(task.due_at, task.is_completed);
                 return (
-                  <tr key={task.id} className="transition-colors hover:bg-white/45">
+                  <tr key={task.id} className="transition-colors hover:bg-white/60">
                     <td className="px-4 py-3.5 font-medium text-foreground">{task.title}</td>
                     <td className="px-4 py-3.5 text-muted">
                       {task.profiles?.full_name || task.profiles?.email || "—"}

@@ -13,7 +13,7 @@ import {
 } from "recharts";
 import { Icon } from "@/components/ui/Icon";
 import { formatMoney } from "@/lib/format";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/i18n";
 import type { DealStatus } from "@/lib/types";
 
 export interface MonthlySale {
@@ -30,11 +30,11 @@ export interface StatusCount {
 }
 
 const statusColors: Record<DealStatus, string> = {
-  new: "var(--info)",
-  in_progress: "var(--warning)",
-  negotiation: "var(--violet)",
-  completed: "var(--success)",
-  cancelled: "var(--danger)",
+  new: "var(--chart-new)",
+  in_progress: "var(--chart-progress)",
+  negotiation: "var(--chart-negotiation)",
+  completed: "var(--chart-completed)",
+  cancelled: "var(--chart-cancelled)",
 };
 
 function ChartCard({
@@ -49,14 +49,14 @@ function ChartCard({
   children: ReactNode;
 }) {
   return (
-    <section className="glass-panel rounded-card p-5 md:p-6">
+    <section className="panel rounded-card p-5 md:p-6">
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold tracking-tight text-foreground">{title}</h2>
-          <p className="mt-1 text-xs text-muted">{subtitle}</p>
+          <h2 className="text-[15px] font-bold tracking-[-0.01em] text-foreground">{title}</h2>
+          <p className="mt-1 text-xs font-medium text-muted">{subtitle}</p>
         </div>
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/65 text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(9,54,60,0.07)]">
-          <Icon name={icon} className="h-5 w-5" />
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/80 bg-surface-low text-primary">
+          <Icon name={icon} className="h-4 w-4" />
         </span>
       </div>
       {children}
@@ -65,24 +65,22 @@ function ChartCard({
 }
 
 const tooltipStyle = {
-  borderRadius: 12,
+  borderRadius: 16,
   border: "1px solid var(--border)",
   background: "var(--surface)",
-  boxShadow: "0 8px 24px rgba(21,33,31,0.12)",
+  boxShadow: "0 22px 40px -24px rgba(21,31,24,0.45)",
   fontSize: 12,
-  padding: "8px 12px",
+  padding: "10px 14px",
 };
 
 export function AnalyticsCharts({
   monthly,
   statusData,
   dictionary: t,
-  locale,
 }: {
   monthly: MonthlySale[];
   statusData: StatusCount[];
   dictionary: Dictionary;
-  locale: Locale;
 }) {
   return (
     <div className="grid gap-4 xl:grid-cols-2">
@@ -101,7 +99,13 @@ export function AnalyticsCharts({
                 margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
                 accessibilityLayer
               >
-                <CartesianGrid stroke="var(--border)" strokeDasharray="4 4" vertical={false} />
+                <defs>
+                  <linearGradient id="monthlyBars" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#c9eb6c" />
+                    <stop offset="100%" stopColor="#5aa15b" />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid stroke="var(--border)" strokeDasharray="3 6" vertical={false} />
                 <XAxis
                   dataKey="label"
                   tick={{ fontSize: 12, fill: "var(--muted)" }}
@@ -113,22 +117,22 @@ export function AnalyticsCharts({
                   tick={{ fontSize: 12, fill: "var(--muted)" }}
                   tickLine={false}
                   axisLine={false}
-                  width={56}
+                  width={84}
                   tickFormatter={(value) => Number(value).toLocaleString("ru-RU")}
                 />
                 <Tooltip
                   cursor={{ fill: "var(--surface-low)" }}
                   contentStyle={tooltipStyle}
                   formatter={(value) => [
-                    formatMoney(Number(value), locale),
+                    formatMoney(Number(value)),
                     t.analytics.salesByMonth,
                   ]}
                 />
                 <Bar
                   dataKey="total"
-                  fill="var(--primary)"
-                  radius={[8, 8, 0, 0]}
-                  maxBarSize={44}
+                  fill="url(#monthlyBars)"
+                  radius={[10, 10, 4, 4]}
+                  maxBarSize={22}
                 />
               </BarChart>
             </ResponsiveContainer>
@@ -152,7 +156,7 @@ export function AnalyticsCharts({
                 margin={{ top: 4, right: 16, left: 0, bottom: 0 }}
                 accessibilityLayer
               >
-                <CartesianGrid stroke="var(--border)" strokeDasharray="4 4" horizontal={false} />
+                <CartesianGrid stroke="var(--border)" strokeDasharray="3 6" horizontal={false} />
                 <XAxis
                   type="number"
                   allowDecimals={false}
@@ -173,7 +177,7 @@ export function AnalyticsCharts({
                   contentStyle={tooltipStyle}
                   formatter={(value) => [value, t.analytics.dealsCount]}
                 />
-                <Bar dataKey="count" radius={[0, 8, 8, 0]} maxBarSize={28}>
+                <Bar dataKey="count" radius={[0, 10, 10, 0]} maxBarSize={18}>
                   {statusData.map((item) => (
                     <Cell key={item.status} fill={statusColors[item.status]} />
                   ))}

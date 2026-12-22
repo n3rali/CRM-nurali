@@ -1,7 +1,7 @@
 export function LoadingBlock({ label }: { label: string }) {
   return (
     <div
-      className="flex items-center justify-center gap-3 py-16 text-sm text-muted"
+      className="flex items-center justify-center gap-3 py-16 text-sm font-medium text-muted"
       role="status"
       aria-live="polite"
     >

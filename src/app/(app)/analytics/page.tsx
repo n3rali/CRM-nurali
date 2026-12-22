@@ -36,7 +36,7 @@ export default async function AnalyticsPage() {
     deals.length > 0 ? `${Math.round((completedDeals.length / deals.length) * 100)}%` : "—";
   const averageDealValue =
     completedDeals.length > 0
-      ? formatMoney(completedValue / completedDeals.length, locale)
+      ? formatMoney(completedValue / completedDeals.length)
       : "—";
 
   const monthMap = new Map<string, { label: string; total: number; count: number }>();
@@ -106,13 +106,14 @@ export default async function AnalyticsPage() {
         />
         <StatCard
           label={t.analytics.activeDealsValue}
-          value={formatMoney(activeValue, locale)}
+          value={formatMoney(activeValue)}
           icon="wallet"
+          tone="lime"
         />
         <StatCard
           label={t.analytics.completedDeals}
           value={completedDeals.length}
-          hint={formatMoney(completedValue, locale)}
+          hint={formatMoney(completedValue)}
           icon="check"
         />
         <StatCard
@@ -120,6 +121,7 @@ export default async function AnalyticsPage() {
           value={conversionRate}
           hint={t.analytics.conversionRateHint}
           icon="analytics"
+          tone="rose"
         />
         <StatCard
           label={t.analytics.avgDealValue}
@@ -133,12 +135,11 @@ export default async function AnalyticsPage() {
         monthly={monthly}
         statusData={statusData}
         dictionary={t}
-        locale={locale}
       />
 
       {isAdmin && (
         <Card className="mt-4">
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+          <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
             {t.analytics.managerPerformance}
           </h2>
           {managers.length === 0 ? (
@@ -159,13 +160,13 @@ export default async function AnalyticsPage() {
                 </thead>
                 <tbody className="divide-y divide-border/70">
                   {managers.map((manager) => (
-                    <tr key={manager.name} className="transition-colors hover:bg-white/40">
+                    <tr key={manager.name} className="transition-colors hover:bg-white/60">
                       <td className="py-3 pr-4 font-medium text-foreground">{manager.name}</td>
                       <td className="py-3 pr-4 text-right tabular-nums">{manager.deals}</td>
                       <td className="py-3 pr-4 text-right tabular-nums">{manager.active}</td>
                       <td className="py-3 pr-4 text-right tabular-nums">{manager.completed}</td>
                       <td className="py-3 text-right font-semibold tabular-nums text-foreground">
-                        {formatMoney(manager.total, locale)}
+                        {formatMoney(manager.total)}
                       </td>
                     </tr>
                   ))}

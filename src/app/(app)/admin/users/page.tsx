@@ -42,25 +42,25 @@ export default async function AdminUsersPage() {
       </div>
 
       <Card>
-        <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+        <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
           {t.admin.users}
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-white/55 bg-white/35 text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-border bg-surface-low/70 text-[11px] uppercase tracking-[0.09em] text-muted">
               <tr>
-                <th className="px-3 py-3 font-medium">{t.admin.user}</th>
-                <th className="px-3 py-3 font-medium">{t.admin.email}</th>
-                <th className="px-3 py-3 font-medium">{t.admin.role}</th>
-                <th className="px-3 py-3 font-medium">{t.admin.status}</th>
-                <th className="px-3 py-3 font-medium">{t.common.createdAt}</th>
+                <th className="px-3 py-3.5 font-bold">{t.admin.user}</th>
+                <th className="px-3 py-3.5 font-bold">{t.admin.email}</th>
+                <th className="px-3 py-3.5 font-bold">{t.admin.role}</th>
+                <th className="px-3 py-3.5 font-bold">{t.admin.status}</th>
+                <th className="px-3 py-3.5 font-bold">{t.common.createdAt}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/70">
               {users.map((item) => {
                 const isSelf = item.id === user.id;
                 return (
-                  <tr key={item.id} className="align-top transition-colors hover:bg-white/40">
+                  <tr key={item.id} className="align-top transition-colors hover:bg-white/60">
                     <td className="px-3 py-3.5 font-medium">
                       {item.full_name || "—"}
                       {isSelf && (

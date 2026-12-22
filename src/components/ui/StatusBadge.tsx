@@ -2,6 +2,14 @@ import type { Dictionary } from "@/lib/i18n";
 import type { DealStatus, TaskPriority } from "@/lib/types";
 import { Badge, type BadgeTone } from "./Badge";
 
+export const dealStatusDot: Record<DealStatus, string> = {
+  new: "bg-[#8fb6cc]",
+  in_progress: "bg-[#ecc06a]",
+  negotiation: "bg-[#a892d4]",
+  completed: "bg-[#8ec65f]",
+  cancelled: "bg-[#e48d7f]",
+};
+
 const dealTones: Record<DealStatus, BadgeTone> = {
   new: "info",
   in_progress: "warning",

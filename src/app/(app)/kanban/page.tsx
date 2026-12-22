@@ -24,7 +24,7 @@ export default async function KanbanPage() {
   return (
     <>
       <PageHeader title={t.kanban.title} description={t.kanban.description} />
-      <KanbanBoard key={boardKey} deals={deals} dictionary={t} locale={locale} />
+      <KanbanBoard key={boardKey} deals={deals} dictionary={t} />
     </>
   );
 }

@@ -125,7 +125,7 @@ export default async function CustomerDetailsPage({
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+          <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
             {t.customers.dealsTitle}
           </h2>
           {deals.length === 0 ? (
@@ -144,7 +144,7 @@ export default async function CustomerDetailsPage({
                 </thead>
                 <tbody className="divide-y divide-border/70">
                   {deals.map((deal) => (
-                    <tr key={deal.id} className="transition-colors hover:bg-white/45">
+                    <tr key={deal.id} className="transition-colors hover:bg-white/60">
                       <td className="py-3.5 pr-4 font-medium">
                         <Link
                           href={`/deals/${deal.id}/edit`}
@@ -157,7 +157,7 @@ export default async function CustomerDetailsPage({
                         {deal.profiles?.full_name || deal.profiles?.email || "—"}
                       </td>
                       <td className="whitespace-nowrap py-3.5 pr-4 font-semibold tabular-nums">
-                        {formatMoney(Number(deal.amount), locale)}
+                        {formatMoney(Number(deal.amount))}
                       </td>
                       <td className="py-3.5 pr-4">
                         <DealStatusBadge status={deal.status} dictionary={t} />
@@ -174,7 +174,7 @@ export default async function CustomerDetailsPage({
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-foreground">
+          <h2 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-foreground">
             {t.customers.interactionsTitle}
           </h2>
           <ActionForm
@@ -182,7 +182,7 @@ export default async function CustomerDetailsPage({
             submitLabel={t.customers.addInteraction}
             pendingLabel={t.common.saving}
             resetOnSuccess
-            className="glass-tile mb-6 space-y-3 rounded-card p-4"
+            className="mb-6 space-y-3 rounded-[1.25rem] border border-border/80 bg-surface-low/70 p-4"
           >
             <input type="hidden" name="customerId" value={customer.id} />
             <div className="max-w-xs">
@@ -213,9 +213,9 @@ export default async function CustomerDetailsPage({
           ) : (
             <ol className="space-y-5">
               {interactions.map((interaction) => (
-                <li key={interaction.id} className="relative border-l-2 border-primary/25 pl-4">
+                <li key={interaction.id} className="relative border-l-2 border-border pl-4">
                   <span
-                    className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-primary"
+                    className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-primary ring-4 ring-accent-soft"
                     aria-hidden="true"
                   />
                   <div className="flex flex-wrap items-center gap-2 text-xs">

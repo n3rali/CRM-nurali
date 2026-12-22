@@ -2,34 +2,39 @@
 
 :root {
   color-scheme: light;
-  --background: #f4f7f6;
-  --surface: #ffffff;
-  --surface-low: #edf3f1;
-  --surface-high: #e0eae7;
-  --foreground: #15211f;
-  --muted: #52635f;
-  --border: #d8e3e0;
-  --outline: #9db1ac;
-  --primary: #006874;
-  --primary-hover: #00545e;
-  --primary-foreground: #ffffff;
-  --primary-container: #c5ebef;
-  --on-primary-container: #002f35;
-  --secondary-container: #d7e8e4;
-  --on-secondary-container: #133330;
-  --danger: #b3261e;
-  --danger-hover: #8f1d17;
-  --danger-container: #ffdad6;
-  --success: #176b4d;
-  --success-container: #c9f2df;
-  --warning: #7a5900;
-  --warning-container: #ffdea6;
-  --info: #1c5fa8;
-  --info-container: #d5e6ff;
-  --violet: #61499e;
-  --violet-container: #e9ddff;
-  --radius: 1.25rem;
-  --radius-field: 0.875rem;
+  --background: #eceee9;
+  --surface: #f8f8f4;
+  --surface-low: #eef0ea;
+  --surface-high: #e3e7df;
+  --foreground: #16201a;
+  --muted: #5f6b62;
+  --border: #dfe3da;
+  --outline: #b3bdb2;
+  --primary: #1d3b2a;
+  --primary-hover: #142c1f;
+  --primary-foreground: #f5f8f1;
+  --accent: #c9f23c;
+  --accent-foreground: #17220e;
+  --accent-soft: #eaf7bd;
+  --danger: #9e3a2e;
+  --danger-hover: #853027;
+  --danger-container: #f7ddd7;
+  --success: #3b6f33;
+  --success-container: #e3f4c4;
+  --warning: #7f550a;
+  --warning-container: #f8ebc8;
+  --info: #3f6d8c;
+  --info-container: #dcebf2;
+  --violet: #6d539a;
+  --violet-container: #e8e0f4;
+  --chart: #7fb25c;
+  --chart-new: #8fb6cc;
+  --chart-progress: #ecc06a;
+  --chart-negotiation: #a892d4;
+  --chart-completed: #8ec65f;
+  --chart-cancelled: #e48d7f;
+  --radius: 1.5rem;
+  --radius-field: 0.95rem;
 }
 
 @theme inline {
@@ -44,10 +49,9 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary-container: var(--primary-container);
-  --color-on-primary-container: var(--on-primary-container);
-  --color-secondary-container: var(--secondary-container);
-  --color-on-secondary-container: var(--on-secondary-container);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
   --color-danger-container: var(--danger-container);
@@ -59,9 +63,15 @@
   --color-info-container: var(--info-container);
   --color-violet: var(--violet);
   --color-violet-container: var(--violet-container);
+  --color-chart: var(--chart);
+  --color-chart-new: var(--chart-new);
+  --color-chart-progress: var(--chart-progress);
+  --color-chart-negotiation: var(--chart-negotiation);
+  --color-chart-completed: var(--chart-completed);
+  --color-chart-cancelled: var(--chart-cancelled);
   --radius-card: var(--radius);
   --radius-field: var(--radius-field);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-manrope);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -71,10 +81,16 @@
   }
 
   body {
-    background-color: #eef5f4;
+    background-color: var(--background);
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(22, 32, 26, 0.13) 1px,
+      transparent 1.5px
+    );
+    background-size: 22px 22px;
     color: var(--foreground);
-    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-    font-feature-settings: "cv11", "ss01";
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
   }
 
   :focus-visible {
@@ -83,8 +99,8 @@
   }
 
   ::selection {
-    background: var(--primary-container);
-    color: var(--on-primary-container);
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -100,136 +116,149 @@
 }
 
 @layer components {
-  .liquid-backdrop {
-    position: fixed;
-    inset: -10%;
-    z-index: -10;
+  .panel {
+    position: relative;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background-color: var(--surface);
+    box-shadow:
+      0 1px 2px rgba(21, 31, 24, 0.04),
+      0 22px 40px -30px rgba(21, 31, 24, 0.28);
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    border: 1px dashed color-mix(in srgb, var(--outline) 65%, transparent);
+    background-color: rgba(255, 255, 255, 0.4);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+
+  .panel-inset {
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background-color: rgba(248, 248, 244, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .panel-hero {
+    position: relative;
     overflow: hidden;
+    color: #ffffff;
+    background:
+      radial-gradient(90% 120% at 100% 0%, #e9c35a 0%, rgba(233, 195, 90, 0) 48%),
+      radial-gradient(80% 100% at 100% 100%, #8cc552 0%, rgba(140, 197, 82, 0) 55%),
+      linear-gradient(135deg, #17563a 0%, #1d6743 46%, #23744a 100%);
+    box-shadow: 0 28px 50px -30px rgba(23, 86, 58, 0.65);
+  }
+
+  .panel-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     pointer-events: none;
-    background:
-      radial-gradient(38rem 34rem at 8% 12%, rgba(0, 154, 170, 0.52), rgba(0, 154, 170, 0.14) 46%, transparent 72%),
-      radial-gradient(34rem 30rem at 92% 14%, rgba(255, 164, 96, 0.52), rgba(255, 164, 96, 0.12) 48%, transparent 74%),
-      radial-gradient(40rem 36rem at 88% 88%, rgba(91, 156, 255, 0.5), rgba(91, 156, 255, 0.12) 48%, transparent 74%),
-      radial-gradient(34rem 32rem at 10% 92%, rgba(175, 139, 255, 0.46), rgba(175, 139, 255, 0.12) 44%, transparent 72%),
-      radial-gradient(26rem 22rem at 58% 48%, rgba(94, 216, 200, 0.28), transparent 74%),
-      linear-gradient(140deg, #f2faf8 0%, #e7f1f0 46%, #f8f0e6 100%);
-    filter: url(#liquid-lens);
-  }
-
-  .liquid-backdrop::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 40%;
-    width: 46rem;
-    height: 46rem;
-    border-radius: 44% 56% 52% 48% / 42% 45% 55% 58%;
-    background: repeating-radial-gradient(
-      circle at 50% 50%,
-      transparent 0 30px,
-      rgba(255, 255, 255, 0.42) 32px 35px,
-      transparent 37px 64px
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(255, 255, 255, 0.22) 1px,
+      transparent 1.5px
     );
-    opacity: 0.55;
-    transform: translate(-50%, -50%) rotate(-14deg) scaleX(1.3);
+    background-size: 18px 18px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 78%, transparent);
   }
 
-  .liquid-backdrop::after {
+  .panel-hero::after {
     content: "";
     position: absolute;
-    left: 14%;
-    top: 22%;
-    width: 28rem;
-    height: 20rem;
-    border-radius: 58% 42% 62% 38% / 44% 56% 44% 56%;
-    border: 2px solid rgba(255, 255, 255, 0.38);
-    box-shadow:
-      inset 0 0 60px rgba(255, 255, 255, 0.22),
-      0 0 40px rgba(0, 122, 138, 0.12);
-    transform: rotate(18deg);
-  }
-
-  .glass-panel {
-    position: relative;
-    background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.52) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.74);
-    box-shadow:
-      0 10px 34px rgba(9, 54, 60, 0.1),
-      0 1px 2px rgba(9, 54, 60, 0.06),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.35);
-    -webkit-backdrop-filter: url(#liquid-lens) blur(12px) saturate(175%);
-    backdrop-filter: url(#liquid-lens) blur(12px) saturate(175%);
-  }
-
-  .glass-tile {
-    background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.32) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.62);
-    box-shadow:
-      0 4px 18px rgba(9, 54, 60, 0.06),
-      inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    -webkit-backdrop-filter: url(#liquid-lens-soft) blur(9px) saturate(160%);
-    backdrop-filter: url(#liquid-lens-soft) blur(9px) saturate(160%);
-  }
-
-  .glass-input {
-    background: rgba(255, 255, 255, 0.58);
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    box-shadow:
-      inset 0 1px 2px rgba(9, 54, 60, 0.07),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
-    backdrop-filter: blur(14px) saturate(150%);
-  }
-
-  .glass-hero {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, #0b7a87 0%, #00606b 46%, #004a54 100%);
-    box-shadow:
-      0 18px 44px rgba(0, 72, 82, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.38),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.18);
-  }
-
-  .glass-hero::before {
-    content: "";
-    position: absolute;
-    top: -9rem;
+    top: -8rem;
     right: -7rem;
     width: 24rem;
     height: 24rem;
     border-radius: 9999px;
-    background: radial-gradient(
-      circle at 32% 32%,
-      rgba(255, 255, 255, 0.42),
-      rgba(255, 255, 255, 0.08) 55%,
-      transparent 72%
-    );
     pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 65%);
   }
 
-  .glass-hero > * {
+  .panel-hero > * {
     position: relative;
+    z-index: 1;
   }
 
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass-panel,
-    .glass-tile,
-    .glass-input {
-      background: rgba(255, 255, 255, 0.94);
+  .micro-label {
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .num-dots {
+    --num-dot-color: var(--foreground);
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-image: radial-gradient(
+      circle at center,
+      var(--num-dot-color) 1.1px,
+      transparent 1.55px
+    );
+    background-size: 4.5px 4.5px;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .num-dots-light {
+    --num-dot-color: #ffffff;
+  }
+
+  @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+    .num-dots {
+      color: inherit;
+      -webkit-text-fill-color: currentColor;
+      background-image: none;
     }
   }
 
-  @media (prefers-reduced-transparency: reduce) {
-    .glass-panel,
-    .glass-tile,
-    .glass-input {
-      background: #ffffff;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
+  .dot-bars {
+    background-image: radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.68) 1.2px,
+      transparent 1.65px
+    );
+    background-size: 5px 5px;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: var(--radius-field);
+    border: 1px solid var(--border);
+    background-color: rgba(255, 255, 255, 0.72);
+    color: var(--foreground);
+    box-shadow: inset 0 1px 2px rgba(21, 31, 24, 0.04);
+    outline: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .field::placeholder {
+    color: color-mix(in srgb, var(--muted) 65%, transparent);
+  }
+
+  .field:focus {
+    border-color: var(--primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .field:disabled {
+    border-color: var(--border);
+    background-color: var(--surface-low);
+    color: var(--muted);
   }
 }

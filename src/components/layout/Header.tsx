@@ -30,27 +30,27 @@ export function Header({
   const displayName = profile.full_name || profile.email;
 
   return (
-    <header className="glass-panel sticky top-3 z-20 mx-4 mt-3 flex items-center justify-between gap-3 rounded-full px-4 py-2.5 md:mx-6 lg:mx-8">
+    <header className="flex items-center justify-between gap-3 px-4 pb-2 pt-4 md:px-6 md:pt-5 lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onMenuClick}
           aria-label={dictionary.common.openMenu}
           aria-expanded={menuOpen}
-          className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full text-foreground transition-colors hover:bg-white/55 md:hidden"
+          className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-white/80 bg-surface text-foreground shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)] transition-colors hover:bg-white md:hidden"
         >
           <Icon name="menu" className="h-5 w-5" />
         </button>
-        <div className="hidden min-w-0 items-center gap-3 md:flex">
+        <div className="hidden min-w-0 items-center gap-3 rounded-full border border-white/80 bg-surface/75 py-1.5 pl-1.5 pr-4 shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)] md:flex">
           <span
             aria-hidden="true"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0b8390] to-[#00545e] text-sm font-semibold text-white shadow-[0_4px_12px_rgba(0,84,94,0.25),inset_0_1px_0_rgba(255,255,255,0.4)]"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-xs font-extrabold text-accent"
           >
             {initials(profile.full_name, profile.email)}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-foreground">{displayName}</p>
-            <p className="text-xs text-muted">
+            <p className="truncate text-[13px] font-bold text-foreground">{displayName}</p>
+            <p className="text-[11px] font-medium text-muted">
               {profile.role === "admin"
                 ? dictionary.admin.roleAdmin
                 : dictionary.admin.roleManager}

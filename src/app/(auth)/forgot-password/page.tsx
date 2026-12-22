@@ -11,7 +11,7 @@ export default async function ForgotPasswordPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-[1.75rem] font-semibold tracking-[-0.03em] text-foreground">
           {t.auth.resetPassword}
         </h1>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.auth.forgotDescription}</p>
