@@ -62,15 +62,17 @@ export default async function EditTaskPage({
           task={taskData as Task}
         />
         <div className="mt-6 border-t border-border pt-4">
-          <ConfirmActionForm
-            action={deleteTaskAction}
-            confirmMessage={t.tasks.deleteConfirm}
-            submitLabel={t.common.delete}
-            pendingLabel={t.common.loading}
-            className="space-y-2"
-          >
-            <input type="hidden" name="id" value={taskData.id} />
-          </ConfirmActionForm>
+          {isAdmin && (
+            <ConfirmActionForm
+              action={deleteTaskAction}
+              confirmMessage={t.tasks.deleteConfirm}
+              submitLabel={t.common.delete}
+              pendingLabel={t.common.loading}
+              className="space-y-2"
+            >
+              <input type="hidden" name="id" value={taskData.id} />
+            </ConfirmActionForm>
+          )}
         </div>
       </Card>
     </>

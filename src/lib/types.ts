@@ -1,4 +1,4 @@
-export type UserRole = "admin" | "manager";
+export type UserRole = "admin" | "manager" | "employee";
 export type DealStatus = "new" | "in_progress" | "negotiation" | "completed" | "cancelled";
 export type TaskPriority = "low" | "medium" | "high" | "urgent";
 export type CustomerType = "individual" | "company";

@@ -12,7 +12,7 @@
 
 ### Мүмкіндіктер
 
-- **Аутентификация және рөлдер:** email/password арқылы тіркелу, кіру, шығу, құпиясөзді қалпына келтіру, `src/proxy.ts` ішінде сессияны жаңарту. Жаңа пайдаланушылар `manager` рөлін алады; `/admin/users` бетін тек `admin` аша алады.
+- **Аутентификация және рөлдер:** email/password арқылы тіркелу, кіру, шығу, құпиясөзді қалпына келтіру, `src/proxy.ts` ішінде сессияны жаңарту. Жаңа пайдаланушылар `manager` рөлін алады. Үш рөл бар: `admin`, `manager`, `employee`. Қызметкер тек Kanban-тақтаны (өз мәмілелері, тек оқуға арналған) және өз тапсырмаларын көреді, қалған беттер `/kanban`-ға бағытталады. Клиенттерді, мәмілелерді және тапсырмаларды жою тек әкімшіге қолжетімді; `/admin/users` бетін тек `admin` аша алады.
 - **Локализация:** орталықтандырылған сөздіктерден қазақ (`kk`, әдепкі) және орыс (`ru`) тілдері, тақырыптағы және параметрлердегі тіл ауыстырғыш.
 - **Клиенттер:** құру, өңдеу, іздеу, түрі бойынша сүзу, байланысты мәмілелер мен өзара әрекеттесу тарихы бар клиент профилі және `deleted_at` арқылы жұмсақ жою.
 - **Белсенді мәміле қорғанысы:** `new`, `in_progress` немесе `negotiation` мәмілесі бар кезде клиентті жою серверлік әрекетте де, дерекқор триггерінде де блокталады.
@@ -62,11 +62,12 @@ Supabase Dashboard → **SQL Editor** → **New query** бөлімінде мы�
 
 ```text
 supabase/migrations/20261221000001_init_schema.sql
+supabase/migrations/20261222000001_add_employee_role.sql
 ```
 
 және **Run** түймесін басыңыз. Миграция enum-дар, бес кесте, индекстер, триггерлер, көмекші функциялар, RLS саясаттары және гранттар жасайды. Оны қайта іске қосу қауіпсіз.
 
-> **Ағымдағы күй:** миграция бұлттық Supabase жобасына `njyecmalqoejorzccvxr` қолданылған (5 кесте, RLS қосулы, 18 саясат, 8 триггер). Vercel өндірістік деплойы GitHub `main` тармағынан жасалады. Жоғарыдағы SQL Editor қадамдары жаңа Supabase жобасында схеманы қайта жасауға арналған.
+> **Ағымдағы күй:** бастапқы миграция бұлттық Supabase жобасына `njyecmalqoejorzccvxr` қолданылған (5 кесте, RLS қосулы, 18 саясат, 8 триггер). `employee` рөлін тағайындау алдында `20261222000001_add_employee_role.sql` файлын SQL Editor ішінде бір рет қолданыңыз. Vercel өндірістік деплойы GitHub `main` тармағынан жасалады.
 
 #### 2. Алғашқы әкімшіні жасау
 
@@ -178,7 +179,7 @@ Full-stack CRM for managing customers, sales deals, a Kanban pipeline, employee 
 
 ### Features
 
-- **Auth & roles:** email/password sign-up, sign-in, sign-out, password recovery, session refresh in `src/proxy.ts`. New users get the `manager` role; only `admin` can open `/admin/users`.
+- **Auth & roles:** email/password sign-up, sign-in, sign-out, password recovery, session refresh in `src/proxy.ts`. New users get the `manager` role. Three roles exist: `admin`, `manager`, `employee`. Employees see only the Kanban board (own deals, read-only) and their own tasks; other pages redirect to `/kanban`. Deleting customers, deals, and tasks is admin-only; only `admin` can open `/admin/users`.
 - **Localization:** Kazakh (`kk`, default) and Russian (`ru`) from centralized dictionaries, with a language switcher in the header and in settings.
 - **Customers:** create, edit, search, filter by type, customer profile with related deals and interaction history, and soft delete via `deleted_at`.
 - **Active-deal guard:** deleting a customer is blocked, both in the server action and by a database trigger, while any `new`, `in_progress`, or `negotiation` deal exists.
@@ -228,11 +229,12 @@ In Supabase Dashboard → **SQL Editor** → **New query**, paste the full conte
 
 ```text
 supabase/migrations/20261221000001_init_schema.sql
+supabase/migrations/20261222000001_add_employee_role.sql
 ```
 
 and click **Run**. The migration creates enums, five tables, indexes, triggers, helper functions, RLS policies, and grants. It is safe to re-run.
 
-> **Current status:** migration already applied to the cloud Supabase project `njyecmalqoejorzccvxr` (5 tables, RLS enabled, 18 policies, 8 triggers). Vercel production deploys from GitHub `main`. The SQL Editor steps above are for recreating the schema in a new Supabase project.
+> **Current status:** the initial migration is already applied to the cloud Supabase project `njyecmalqoejorzccvxr` (5 tables, RLS enabled, 18 policies, 8 triggers). Run `20261222000001_add_employee_role.sql` once in the SQL Editor before assigning the `employee` role. Vercel production deploys from GitHub `main`.
 
 #### 2. Create the first administrator
 
@@ -344,7 +346,7 @@ Full-stack CRM-система для управления клиентами, с
 
 ### Возможности
 
-- **Аутентификация и роли:** регистрация, вход, выход и восстановление пароля по email/паролю, обновление сессии в `src/proxy.ts`. Новые пользователи получают роль `manager`; открыть `/admin/users` может только `admin`.
+- **Аутентификация и роли:** регистрация, вход, выход и восстановление пароля по email/паролю, обновление сессии в `src/proxy.ts`. Новые пользователи получают роль `manager`. Есть три роли: `admin`, `manager`, `employee`. Сотрудник видит только Kanban-доску (свои сделки, только чтение) и свои задачи, остальные страницы перенаправляют на `/kanban`. Удалять клиентов, сделки и задачи может только администратор; открыть `/admin/users` может только `admin`.
 - **Локализация:** казахский (`kk`, по умолчанию) и русский (`ru`) из централизованных словарей, переключатель языка в шапке и в настройках.
 - **Клиенты:** создание, редактирование, поиск, фильтрация по типу, профиль клиента со связанными сделками и историей взаимодействий, мягкое удаление через `deleted_at`.
 - **Защита от удаления при активных сделках:** удаление клиента блокируется и в серверном действии, и триггером базы данных, пока существует сделка в статусе `new`, `in_progress` или `negotiation`.
@@ -394,11 +396,12 @@ npm run dev
 
 ```text
 supabase/migrations/20261221000001_init_schema.sql
+supabase/migrations/20261222000001_add_employee_role.sql
 ```
 
 и нажмите **Run**. Миграция создаёт enum-типы, пять таблиц, индексы, триггеры, вспомогательные функции, политики RLS и права доступа. Её безопасно запускать повторно.
 
-> **Текущий статус:** миграция уже применена к облачному проекту Supabase `njyecmalqoejorzccvxr` (5 таблиц, RLS включён, 18 политик, 8 триггеров). Production-деплой Vercel выполняется из ветки GitHub `main`. Шаги в SQL Editor выше предназначены для пересоздания схемы в новом проекте Supabase.
+> **Текущий статус:** начальная миграция уже применена к облачному проекту Supabase `njyecmalqoejorzccvxr` (5 таблиц, RLS включён, 18 политик, 8 триггеров). Перед назначением роли `employee` один раз выполните `20261222000001_add_employee_role.sql` в SQL Editor. Production-деплой Vercel выполняется из ветки GitHub `main`.
 
 #### 2. Создайте первого администратора
 

@@ -5,12 +5,12 @@ import { buttonStyles } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { createDealAction } from "@/lib/actions/deals";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import type { Customer, Profile } from "@/lib/types";
 
 export default async function NewDealPage() {
-  const { supabase, profile } = await requireUser();
+  const { supabase, profile } = await requireManager();
   const t = getDictionary(await getLocale());
   const isAdmin = profile.role === "admin";
 

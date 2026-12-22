@@ -6,7 +6,7 @@ import { getDictionary, getLocale } from "@/lib/i18n";
 import type { ActionState, UserRole } from "@/lib/types";
 import { asString, isValidUuid } from "@/lib/validation";
 
-const ROLES: UserRole[] = ["admin", "manager"];
+const ROLES: UserRole[] = ["admin", "manager", "employee"];
 
 export async function updateUserRoleAction(
   _prev: ActionState,
@@ -33,7 +33,7 @@ export async function updateUserRoleAction(
     return { ok: false, error: t.admin.selfDemoteError };
   }
 
-  if (target.role === "admin" && role === "manager") {
+  if (target.role === "admin" && role !== "admin") {
     const { count, error: countError } = await supabase
       .from("profiles")
       .select("id", { count: "exact", head: true })

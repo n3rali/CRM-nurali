@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import type { Profile } from "@/lib/types";
+import type { Profile, UserRole } from "@/lib/types";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 
@@ -10,13 +10,13 @@ export function AppShell({
   children,
   dictionary,
   locale,
-  isAdmin,
+  role,
   profile,
 }: {
   children: ReactNode;
   dictionary: Dictionary;
   locale: Locale;
-  isAdmin: boolean;
+  role: UserRole;
   profile: Profile;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,7 +25,7 @@ export function AppShell({
     <div className="flex min-h-screen">
       <Sidebar
         dictionary={dictionary}
-        isAdmin={isAdmin}
+        role={role}
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
       />

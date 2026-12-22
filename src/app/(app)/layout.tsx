@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <AppShell
       dictionary={dictionary}
       locale={locale}
-      isAdmin={profile.role === "admin"}
+      role={profile.role}
       profile={profile}
     >
       {children}

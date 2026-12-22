@@ -11,7 +11,7 @@ import {
   PriorityBadge,
   dealStatusDot,
 } from "@/components/ui/StatusBadge";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { formatDate, formatMoney, isOverdue } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import {
@@ -24,7 +24,7 @@ import {
 const heroBars = [30, 46, 38, 58, 48, 72, 60, 84, 56, 68, 42, 54];
 
 export default async function DashboardPage() {
-  const { supabase, profile } = await requireUser();
+  const { supabase, profile } = await requireManager();
   const locale = await getLocale();
   const t = getDictionary(locale);
   const isAdmin = profile.role === "admin";
@@ -43,7 +43,7 @@ export default async function DashboardPage() {
   let tasksQuery = supabase
     .from("tasks")
     .select(
-      "id, title, due_at, priority, is_completed, assignee_id, profiles(full_name, email)",
+      "id, title, due_at, priority, is_completed, assignee_id, profiles!tasks_assignee_id_fkey(full_name, email)",
     )
     .eq("is_completed", false)
     .order("due_at", { ascending: true, nullsFirst: false })

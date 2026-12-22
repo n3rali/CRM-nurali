@@ -28,6 +28,12 @@ export function Header({
   onMenuClick: () => void;
 }) {
   const displayName = profile.full_name || profile.email;
+  const roleLabel =
+    profile.role === "admin"
+      ? dictionary.admin.roleAdmin
+      : profile.role === "manager"
+        ? dictionary.admin.roleManager
+        : dictionary.admin.roleEmployee;
 
   return (
     <header className="flex items-center justify-between gap-3 px-4 pb-2 pt-4 md:px-6 md:pt-5 lg:px-8">
@@ -51,9 +57,7 @@ export function Header({
           <div className="min-w-0">
             <p className="truncate text-[13px] font-bold text-foreground">{displayName}</p>
             <p className="text-[11px] font-medium text-muted">
-              {profile.role === "admin"
-                ? dictionary.admin.roleAdmin
-                : dictionary.admin.roleManager}
+              {roleLabel}
             </p>
           </div>
         </div>

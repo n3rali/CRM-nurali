@@ -3,13 +3,13 @@ import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatCard } from "@/components/ui/StatCard";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { formatMoney } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { ACTIVE_DEAL_STATUSES, DEAL_STATUSES, type Deal } from "@/lib/types";
 
 export default async function AnalyticsPage() {
-  const { supabase, profile } = await requireUser();
+  const { supabase, profile } = await requireManager();
   const locale = await getLocale();
   const t = getDictionary(locale);
   const isAdmin = profile.role === "admin";

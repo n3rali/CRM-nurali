@@ -6,7 +6,7 @@ import { buttonStyles } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { updateCustomerAction } from "@/lib/actions/customers";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import type { Customer } from "@/lib/types";
 import { isValidUuid } from "@/lib/validation";
@@ -16,7 +16,7 @@ export default async function EditCustomerPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { supabase } = await requireUser();
+  const { supabase } = await requireManager();
   const t = getDictionary(await getLocale());
   const { id } = await params;
 

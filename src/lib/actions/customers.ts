@@ -22,9 +22,10 @@ export async function createCustomerAction(
   formData: FormData,
 ): Promise<ActionState> {
   const t = getDictionary(await getLocale());
-  const { supabase, user } = await requireUser();
+  const { supabase, user, profile } = await requireUser();
   const { fullName, email, phone, type, notes } = parseCustomerForm(formData);
 
+  if (profile.role === "employee") return { ok: false, error: t.common.noPermission };
   if (!fullName) return { ok: false, error: t.validation.required };
   if (fullName.length > 200) return { ok: false, error: t.validation.nameLength };
   if (email && !isEmail(email)) return { ok: false, error: t.validation.invalidEmail };
@@ -60,10 +61,11 @@ export async function updateCustomerAction(
   formData: FormData,
 ): Promise<ActionState> {
   const t = getDictionary(await getLocale());
-  const { supabase } = await requireUser();
+  const { supabase, profile } = await requireUser();
   const id = asString(formData.get("id"));
   const { fullName, email, phone, type, notes } = parseCustomerForm(formData);
 
+  if (profile.role === "employee") return { ok: false, error: t.common.noPermission };
   if (!isValidUuid(id)) return { ok: false, error: t.validation.invalidId };
   if (!fullName) return { ok: false, error: t.validation.required };
   if (fullName.length > 200) return { ok: false, error: t.validation.nameLength };
@@ -102,10 +104,11 @@ export async function deleteCustomerAction(
   formData: FormData,
 ): Promise<ActionState> {
   const t = getDictionary(await getLocale());
-  const { supabase } = await requireUser();
+  const { supabase, profile } = await requireUser();
   const id = asString(formData.get("id"));
 
   if (!isValidUuid(id)) return { ok: false, error: t.validation.invalidId };
+  if (profile.role !== "admin") return { ok: false, error: t.common.noPermission };
 
   const { count, error: countError } = await supabase
     .from("deals")
@@ -147,11 +150,12 @@ export async function addInteractionAction(
   formData: FormData,
 ): Promise<ActionState> {
   const t = getDictionary(await getLocale());
-  const { supabase, user } = await requireUser();
+  const { supabase, user, profile } = await requireUser();
   const customerId = asString(formData.get("customerId"));
   const type = asString(formData.get("type")) as InteractionType;
   const content = asString(formData.get("content"));
 
+  if (profile.role === "employee") return { ok: false, error: t.common.noPermission };
   if (!isValidUuid(customerId)) return { ok: false, error: t.validation.invalidId };
   if (!INTERACTION_TYPES.includes(type)) {
     return { ok: false, error: t.validation.required };

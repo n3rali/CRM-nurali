@@ -5,11 +5,11 @@ import { buttonStyles } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { createCustomerAction } from "@/lib/actions/customers";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
 
 export default async function NewCustomerPage() {
-  await requireUser();
+  await requireManager();
   const t = getDictionary(await getLocale());
 
   return (

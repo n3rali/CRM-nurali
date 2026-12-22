@@ -74,18 +74,21 @@ src/
 
 ## Roles and permissions
 
-| Capability | Admin | Manager | Unauthenticated |
-|---|---:|---:|---:|
-| View/edit customers, add interactions, soft-delete (no active deals) | Yes | Yes | No |
-| View deals | All | Own only | No |
-| Create/edit/delete deals | Any manager | Own, always assigned to self | No |
-| Move deal on Kanban | All | Own only | No |
-| View tasks | All | Own only | No |
-| Create/edit/delete/toggle tasks | Any active user | Own, assigned to self | No |
-| View analytics | All + manager table | Own deals/tasks, shared customer count | No |
-| Open `/admin/users` | Yes | No (redirect `/dashboard`) | No |
-| Change roles / activate / deactivate | Yes, except removing or deactivating own access and last active admin | No | No |
-| Settings | Own profile/password | Own profile/password | No |
+| Capability | Admin | Manager | Employee | Unauthenticated |
+|---|---:|---:|---:|---:|
+| View/edit customers, add interactions | Yes | Yes | No (redirect `/kanban`) | No |
+| Delete (soft-delete) customers | Yes | No | No | No |
+| View deals | All | Own only | Own only (read-only) | No |
+| Create/edit deals | Any manager | Own, always assigned to self | No | No |
+| Delete deals | Yes | No | No | No |
+| Move deal on Kanban | All | Own only | No (read-only board) | No |
+| View tasks | All | Own only | Own only | No |
+| Create/edit/toggle tasks | Any active user | Own, assigned to self | Own, assigned to self | No |
+| Delete tasks | Yes | No | No | No |
+| View analytics | All + manager table | Own deals/tasks, shared customer count | No (redirect `/kanban`) | No |
+| Open `/admin/users` | Yes | No (redirect `/dashboard`) | No (redirect `/kanban`) | No |
+| Change roles / activate / deactivate | Yes, except removing or deactivating own access and last active admin | No | No | No |
+| Settings | Own profile/password | Own profile/password | No (redirect `/kanban`) | No |
 
 Inactive users (`profiles.is_active = false`) are signed out by `requireUser()` and cannot read or mutate data because RLS helpers require an active profile.
 
@@ -95,10 +98,10 @@ Inactive users (`profiles.is_active = false`) are signed out by `requireUser()` 
 
 1. `src/proxy.ts` calls `supabase.auth.getUser()` and refreshes cookies on each matched request.
 2. No session on a non-public path → redirect to `/login?next=<path + query>`.
-3. Signed-in session visiting `/login` or `/register` → redirect `/dashboard`.
-4. The `(app)` layout calls `requireUser()`: missing user → `/login`; missing/inactive profile → sign out and `/login?error=inactive`.
-5. `requireAdmin()` adds a server-side role check for `/admin/users`.
-6. `loginAction` verifies credentials, loads the profile, refuses inactive accounts, and redirects to the sanitized `next` path (`/...`, not protocol-relative).
+3. Signed-in session visiting `/login` or `/register` → redirect to the role home (`/kanban` for `employee`, `/dashboard` otherwise).
+4. The `(app)` layout calls `requireUser()`: missing user → `/login`; missing/inactive profile → sign out and `/login?error=inactive`. The sidebar shows only Kanban and Tasks to employees.
+5. `requireManager()` redirects employees to `/kanban` (customers, deals, analytics, simulation, settings); `requireAdmin()` redirects non-admins for `/admin/users`.
+6. `loginAction` verifies credentials, loads the profile, refuses inactive accounts, and redirects to the sanitized `next` path (`/...`, not protocol-relative) or `roleHome(role)`.
 7. `registerAction` calls `signUp` with `full_name` metadata; the `handle_new_user` trigger creates a `manager` profile.
 8. Password recovery emails redirect to `/auth/callback?next=/reset-password`; the callback exchanges the code and the reset page calls `updateUser({ password })`, then signs out and returns to login.
 
@@ -106,7 +109,7 @@ Inactive users (`profiles.is_active = false`) are signed out by `requireUser()` 
 
 All mutations in `src/lib/actions/*`:
 
-- call `requireUser()` or `requireAdmin()`,
+- call `requireUser()`, `requireManager()`, or `requireAdmin()` as appropriate, and actions reject employees for customer/deal mutations,
 - validate required fields, lengths, email format, enums, UUIDs, and amounts on the server,
 - use `.eq("id", ...)` updates/deletes guarded by RLS,
 - call `revalidatePath` for affected pages,
@@ -121,14 +124,14 @@ All mutations in `src/lib/actions/*`:
 
 - `/customers` filters `deleted_at is null`, supports escaped `ilike` search on name/email/phone, and a type filter.
 - `/customers/[id]` shows profile data, related deals (scoped by RLS for managers), the interaction timeline, and an add-interaction form.
-- Delete action counts active deals, returns a localized blocked message if any exist, and otherwise sets `deleted_at`. The `customers_guard_delete` trigger enforces the same rule regardless of RLS visibility.
+- Delete action is admin-only in the UI and server action; it counts active deals, returns a localized blocked message if any exist, and otherwise sets `deleted_at`. The `customers_guard_delete` trigger enforces the same rule regardless of RLS visibility.
 
 ### Deals and Kanban
 
 - Deal forms fetch active customers (all customers on edit, including soft-deleted, so existing references stay intact) and active profiles for admin assignment selects.
-- Managers cannot choose another manager; actions force `manager_id = auth.uid()` and reject edits to deals they do not own. Admins can assign any profile.
+- Managers cannot choose another manager; actions force `manager_id = auth.uid()` and reject edits to deals they do not own. Admins can assign any profile and are the only role that can delete deals.
 - `deals_handle_status` sets `closed_at = now()` for `completed`/`cancelled` and clears it for active statuses.
-- `KanbanBoard` groups deals by status, uses `@dnd-kit/core` pointer/touch sensors with drag distance/delay, and renders a per-card native `<select>` as a keyboard-accessible alternative.
+- `KanbanBoard` groups deals by status, uses `@dnd-kit/core` pointer/touch sensors with drag distance/delay, and renders a per-card native `<select>` as a keyboard-accessible alternative. For employees (`canEdit = false`) drag handles and status selects are hidden and `updateDealStatusAction` rejects the call, so the board is read-only.
 - Moving a card updates local state optimistically, calls `updateDealStatusAction`, and rolls back the card on failure while showing the localized error.
 
 ### Tasks
@@ -136,6 +139,7 @@ All mutations in `src/lib/actions/*`:
 - List filters by status (`pending`, `completed`, `overdue`), priority, and assignee (admin only).
 - Overdue is computed with `isOverdue(due_at, is_completed)` and highlighted in the list and dashboard.
 - `tasks_handle_completion` sets/clears `completed_at`; toggle buttons post `id` and `isCompleted`.
+- Employees and managers work on their own tasks (assignee forced to self); deleting tasks is admin-only in the UI, actions, and RLS policy.
 
 ### Analytics
 

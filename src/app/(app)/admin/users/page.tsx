@@ -73,7 +73,11 @@ export default async function AdminUsersPage() {
                     <td className="px-3 py-3.5">
                       {isSelf ? (
                         <Badge tone="purple">
-                          {item.role === "admin" ? t.admin.roleAdmin : t.admin.roleManager}
+                          {item.role === "admin"
+                            ? t.admin.roleAdmin
+                            : item.role === "manager"
+                              ? t.admin.roleManager
+                              : t.admin.roleEmployee}
                         </Badge>
                       ) : (
                         <ActionForm
@@ -92,6 +96,7 @@ export default async function AdminUsersPage() {
                             >
                               <option value="admin">{t.admin.roleAdmin}</option>
                               <option value="manager">{t.admin.roleManager}</option>
+                              <option value="employee">{t.admin.roleEmployee}</option>
                             </Select>
                           </div>
                         </ActionForm>

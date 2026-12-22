@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Input } from "@/components/ui/Input";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Select } from "@/components/ui/Select";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { CUSTOMER_TYPES, type Customer, type CustomerType } from "@/lib/types";
@@ -16,7 +16,7 @@ export default async function CustomersPage({
 }: {
   searchParams: Promise<{ q?: string; type?: string }>;
 }) {
-  const { supabase } = await requireUser();
+  const { supabase } = await requireManager();
   const locale = await getLocale();
   const t = getDictionary(locale);
   const params = await searchParams;

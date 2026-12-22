@@ -5,7 +5,7 @@ import { getDictionary, getLocale } from "@/lib/i18n";
 import type { Deal } from "@/lib/types";
 
 export default async function KanbanPage() {
-  const { supabase } = await requireUser();
+  const { supabase, profile } = await requireUser();
   const locale = await getLocale();
   const t = getDictionary(locale);
 
@@ -24,7 +24,12 @@ export default async function KanbanPage() {
   return (
     <>
       <PageHeader title={t.kanban.title} description={t.kanban.description} />
-      <KanbanBoard key={boardKey} deals={deals} dictionary={t} />
+      <KanbanBoard
+        key={boardKey}
+        deals={deals}
+        dictionary={t}
+        canEdit={profile.role !== "employee"}
+      />
     </>
   );
 }

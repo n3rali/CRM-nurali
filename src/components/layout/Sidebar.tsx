@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import type { Dictionary } from "@/lib/i18n";
+import type { UserRole } from "@/lib/types";
 import { BrandMark } from "./BrandMark";
 
 interface NavItem {
@@ -15,16 +16,18 @@ interface NavItem {
 
 export function Sidebar({
   dictionary,
-  isAdmin,
+  role,
   open,
   onClose,
 }: {
   dictionary: Dictionary;
-  isAdmin: boolean;
+  role: UserRole;
   open: boolean;
   onClose: () => void;
 }) {
   const pathname = usePathname();
+  const isAdmin = role === "admin";
+  const isEmployee = role === "employee";
 
   useEffect(() => {
     if (!open) return;
@@ -35,22 +38,29 @@ export function Sidebar({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open, onClose]);
 
-  const mainItems: NavItem[] = [
-    { href: "/dashboard", label: dictionary.nav.dashboard, icon: "dashboard" },
-    { href: "/customers", label: dictionary.nav.customers, icon: "customers" },
-    { href: "/deals", label: dictionary.nav.deals, icon: "deals" },
-    { href: "/kanban", label: dictionary.nav.kanban, icon: "kanban" },
-    { href: "/tasks", label: dictionary.nav.tasks, icon: "tasks" },
-    { href: "/analytics", label: dictionary.nav.analytics, icon: "analytics" },
-    { href: "/simulation", label: dictionary.nav.simulation, icon: "simulation" },
-  ];
+  const mainItems: NavItem[] = isEmployee
+    ? [
+        { href: "/kanban", label: dictionary.nav.kanban, icon: "kanban" },
+        { href: "/tasks", label: dictionary.nav.tasks, icon: "tasks" },
+      ]
+    : [
+        { href: "/dashboard", label: dictionary.nav.dashboard, icon: "dashboard" },
+        { href: "/customers", label: dictionary.nav.customers, icon: "customers" },
+        { href: "/deals", label: dictionary.nav.deals, icon: "deals" },
+        { href: "/kanban", label: dictionary.nav.kanban, icon: "kanban" },
+        { href: "/tasks", label: dictionary.nav.tasks, icon: "tasks" },
+        { href: "/analytics", label: dictionary.nav.analytics, icon: "analytics" },
+        { href: "/simulation", label: dictionary.nav.simulation, icon: "simulation" },
+      ];
 
-  const secondaryItems: NavItem[] = [
-    ...(isAdmin
-      ? [{ href: "/admin/users", label: dictionary.nav.admin, icon: "admin" as IconName }]
-      : []),
-    { href: "/settings", label: dictionary.nav.settings, icon: "settings" },
-  ];
+  const secondaryItems: NavItem[] = isEmployee
+    ? []
+    : [
+        ...(isAdmin
+          ? [{ href: "/admin/users", label: dictionary.nav.admin, icon: "admin" as IconName }]
+          : []),
+        { href: "/settings", label: dictionary.nav.settings, icon: "settings" },
+      ];
 
   function renderItem(item: NavItem) {
     const active = pathname === item.href || pathname.startsWith(item.href + "/");
@@ -101,7 +111,7 @@ export function Sidebar({
       >
         <div className="mb-7 flex items-center justify-between gap-2 px-2 pt-1">
           <Link
-            href="/dashboard"
+            href={isEmployee ? "/kanban" : "/dashboard"}
             onClick={onClose}
             className="flex min-w-0 items-center gap-3 rounded-field"
           >

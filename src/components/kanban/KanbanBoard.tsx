@@ -23,10 +23,12 @@ import { dealStatusDot as statusDot } from "@/components/ui/StatusBadge";
 function KanbanCard({
   deal,
   dictionary: t,
+  canEdit,
   onMove,
 }: {
   deal: Deal;
   dictionary: Dictionary;
+  canEdit: boolean;
   onMove: (id: string, status: DealStatus) => void;
 }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
@@ -47,15 +49,17 @@ function KanbanCard({
     >
       <div className="flex items-start justify-between gap-2">
         <p className="text-sm font-semibold leading-snug text-foreground">{deal.title}</p>
-        <button
-          type="button"
-          {...attributes}
-          {...listeners}
-          aria-label={`${t.kanban.hint}: ${deal.title}`}
-          className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted transition-colors hover:bg-surface-low hover:text-foreground active:cursor-grabbing"
-        >
-          <Icon name="grip" className="h-4 w-4" />
-        </button>
+        {canEdit && (
+          <button
+            type="button"
+            {...attributes}
+            {...listeners}
+            aria-label={`${t.kanban.hint}: ${deal.title}`}
+            className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted transition-colors hover:bg-surface-low hover:text-foreground active:cursor-grabbing"
+          >
+            <Icon name="grip" className="h-4 w-4" />
+          </button>
+        )}
       </div>
       <p className="mt-1.5 text-xs text-muted">{deal.customers?.full_name ?? "—"}</p>
       <p className="mt-2.5 text-base font-semibold tabular-nums tracking-tight text-foreground">
@@ -64,18 +68,20 @@ function KanbanCard({
       <p className="mt-1 text-xs text-muted">
         {deal.profiles?.full_name || deal.profiles?.email || "—"}
       </p>
-      <select
-        aria-label={`${t.deals.status}: ${deal.title}`}
-        value={deal.status}
-        onChange={(event) => onMove(deal.id, event.target.value as DealStatus)}
-        className="field mt-3 h-8 cursor-pointer rounded-lg px-2.5 text-xs font-medium"
-      >
-        {DEAL_STATUSES.map((status) => (
-          <option key={status} value={status}>
-            {t.dealStatus[status]}
-          </option>
-        ))}
-      </select>
+      {canEdit && (
+        <select
+          aria-label={`${t.deals.status}: ${deal.title}`}
+          value={deal.status}
+          onChange={(event) => onMove(deal.id, event.target.value as DealStatus)}
+          className="field mt-3 h-8 cursor-pointer rounded-lg px-2.5 text-xs font-medium"
+        >
+          {DEAL_STATUSES.map((status) => (
+            <option key={status} value={status}>
+              {t.dealStatus[status]}
+            </option>
+          ))}
+        </select>
+      )}
     </div>
   );
 }
@@ -84,11 +90,13 @@ function KanbanColumn({
   status,
   dictionary: t,
   deals,
+  canEdit,
   onMove,
 }: {
   status: DealStatus;
   dictionary: Dictionary;
   deals: Deal[];
+  canEdit: boolean;
   onMove: (id: string, status: DealStatus) => void;
 }) {
   const { isOver, setNodeRef } = useDroppable({ id: status });
@@ -123,6 +131,7 @@ function KanbanColumn({
               key={deal.id}
               deal={deal}
               dictionary={t}
+              canEdit={canEdit}
               onMove={onMove}
             />
           ))
@@ -135,9 +144,11 @@ function KanbanColumn({
 export function KanbanBoard({
   deals,
   dictionary: t,
+  canEdit,
 }: {
   deals: Deal[];
   dictionary: Dictionary;
+  canEdit: boolean;
 }) {
   const [items, setItems] = useState(deals);
   const [error, setError] = useState<string | null>(null);
@@ -150,6 +161,7 @@ export function KanbanBoard({
   );
 
   function moveDeal(id: string, nextStatus: DealStatus) {
+    if (!canEdit) return;
     const current = items.find((deal) => deal.id === id);
     if (!current || current.status === nextStatus) return;
 
@@ -181,7 +193,7 @@ export function KanbanBoard({
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-        <p className="text-muted">{t.kanban.hint}</p>
+        {canEdit && <p className="text-muted">{t.kanban.hint}</p>}
         {isPending && (
           <p role="status" className="flex items-center gap-2 text-muted">
             <span
@@ -221,6 +233,7 @@ export function KanbanBoard({
               status={status}
               dictionary={t}
               deals={items.filter((deal) => deal.status === status)}
+              canEdit={canEdit}
               onMove={moveDeal}
             />
           ))}

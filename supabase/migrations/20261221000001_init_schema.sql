@@ -2,7 +2,7 @@
 
 create extension if not exists pgcrypto;
 
-do $$ begin create type public.user_role as enum ('admin', 'manager'); exception when duplicate_object then null; end $$;
+do $$ begin create type public.user_role as enum ('admin', 'manager', 'employee'); exception when duplicate_object then null; end $$;
 do $$ begin create type public.deal_status as enum ('new', 'in_progress', 'negotiation', 'completed', 'cancelled'); exception when duplicate_object then null; end $$;
 do $$ begin create type public.task_priority as enum ('low', 'medium', 'high', 'urgent'); exception when duplicate_object then null; end $$;
 do $$ begin create type public.customer_type as enum ('individual', 'company'); exception when duplicate_object then null; end $$;
@@ -341,13 +341,13 @@ create policy customers_select_active on public.customers
 drop policy if exists customers_insert_active on public.customers;
 create policy customers_insert_active on public.customers
   for insert to authenticated
-  with check (public.current_user_role() is not null and created_by = auth.uid());
+  with check (public.current_user_role() in ('admin', 'manager') and created_by = auth.uid());
 
 drop policy if exists customers_update_active on public.customers;
 create policy customers_update_active on public.customers
   for update to authenticated
-  using (public.current_user_role() is not null)
-  with check (public.current_user_role() is not null);
+  using (public.current_user_role() in ('admin', 'manager'))
+  with check (public.current_user_role() in ('admin', 'manager'));
 
 drop policy if exists deals_select_own_or_admin on public.deals;
 create policy deals_select_own_or_admin on public.deals
@@ -394,12 +394,12 @@ create policy tasks_delete_own_or_admin on public.tasks
 drop policy if exists interactions_select_active on public.customer_interactions;
 create policy interactions_select_active on public.customer_interactions
   for select to authenticated
-  using (public.current_user_role() is not null);
+  using (public.current_user_role() in ('admin', 'manager'));
 
 drop policy if exists interactions_insert_active on public.customer_interactions;
 create policy interactions_insert_active on public.customer_interactions
   for insert to authenticated
-  with check (public.current_user_role() is not null and created_by = auth.uid());
+  with check (public.current_user_role() in ('admin', 'manager') and created_by = auth.uid());
 
 drop policy if exists interactions_delete_admin on public.customer_interactions;
 create policy interactions_delete_admin on public.customer_interactions

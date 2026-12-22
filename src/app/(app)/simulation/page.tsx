@@ -11,7 +11,7 @@ import {
   PriorityBadge,
   dealStatusDot as statusDot,
 } from "@/components/ui/StatusBadge";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { formatDate, formatMoney } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import {
@@ -31,7 +31,7 @@ const interactionTone: Record<InteractionType, "info" | "purple" | "neutral" | "
 };
 
 export default async function SimulationPage() {
-  await requireUser();
+  await requireManager();
   const locale = await getLocale();
   const t = getDictionary(locale);
 

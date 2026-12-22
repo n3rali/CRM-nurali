@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { roleHome } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 import { asString, isEmail } from "@/lib/validation";
@@ -63,7 +64,7 @@ export async function loginAction(
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("is_active")
+    .select("role, is_active")
     .eq("id", data.user.id)
     .maybeSingle();
 
@@ -75,7 +76,7 @@ export async function loginAction(
     };
   }
 
-  redirect(next);
+  redirect(next === "/dashboard" ? roleHome(profile.role) : next);
 }
 
 export async function registerAction(

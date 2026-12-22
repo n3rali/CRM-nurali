@@ -13,7 +13,7 @@ import { Select } from "@/components/ui/Select";
 import { DealStatusBadge } from "@/components/ui/StatusBadge";
 import { Textarea } from "@/components/ui/Textarea";
 import { addInteractionAction, deleteCustomerAction } from "@/lib/actions/customers";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { formatDate, formatDateTime, formatMoney } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import {
@@ -29,9 +29,10 @@ export default async function CustomerDetailsPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { supabase } = await requireUser();
+  const { supabase, profile } = await requireManager();
   const locale = await getLocale();
   const t = getDictionary(locale);
+  const isAdmin = profile.role === "admin";
   const { id } = await params;
 
   if (!isValidUuid(id)) notFound();
@@ -106,15 +107,17 @@ export default async function CustomerDetailsPage({
                 <dd className="mt-1 font-medium">{formatDate(customer.created_at, locale)}</dd>
               </div>
             </dl>
-            <ConfirmActionForm
-              action={deleteCustomerAction}
-              confirmMessage={t.customers.deleteConfirm}
-              submitLabel={t.common.delete}
-              pendingLabel={t.common.loading}
-              submitVariant="danger"
-            >
-              <input type="hidden" name="id" value={customer.id} />
-            </ConfirmActionForm>
+            {isAdmin && (
+              <ConfirmActionForm
+                action={deleteCustomerAction}
+                confirmMessage={t.customers.deleteConfirm}
+                submitLabel={t.common.delete}
+                pendingLabel={t.common.loading}
+                submitVariant="danger"
+              >
+                <input type="hidden" name="id" value={customer.id} />
+              </ConfirmActionForm>
+            )}
           </div>
           {customer.notes && (
             <div className="mt-4 border-t border-border pt-4 text-sm">

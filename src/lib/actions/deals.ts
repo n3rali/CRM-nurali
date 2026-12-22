@@ -30,6 +30,7 @@ export async function createDealAction(
   const managerId =
     profile.role === "admin" ? requestedManagerId || user.id : user.id;
 
+  if (profile.role === "employee") return { ok: false, error: t.common.noPermission };
   if (!title) return { ok: false, error: t.validation.required };
   if (title.length > 200) return { ok: false, error: t.validation.nameLength };
   if (!isValidUuid(customerId)) return { ok: false, error: t.validation.required };
@@ -74,6 +75,7 @@ export async function updateDealAction(
   const description = asString(formData.get("description"));
   const requestedManagerId = asString(formData.get("managerId"));
 
+  if (profile.role === "employee") return { ok: false, error: t.common.noPermission };
   if (!isValidUuid(id)) return { ok: false, error: t.validation.invalidId };
   if (!title) return { ok: false, error: t.validation.required };
   if (title.length > 200) return { ok: false, error: t.validation.nameLength };
@@ -128,21 +130,19 @@ export async function deleteDealAction(
   formData: FormData,
 ): Promise<ActionState> {
   const t = getDictionary(await getLocale());
-  const { supabase, user, profile } = await requireUser();
+  const { supabase, profile } = await requireUser();
   const id = asString(formData.get("id"));
 
   if (!isValidUuid(id)) return { ok: false, error: t.validation.invalidId };
+  if (profile.role !== "admin") return { ok: false, error: t.common.noPermission };
 
   const { data: existing } = await supabase
     .from("deals")
-    .select("id, manager_id")
+    .select("id")
     .eq("id", id)
     .maybeSingle();
 
   if (!existing) return { ok: false, error: t.deals.notFound };
-  if (profile.role !== "admin" && existing.manager_id !== user.id) {
-    return { ok: false, error: t.common.error };
-  }
 
   const { error } = await supabase.from("deals").delete().eq("id", id);
 
@@ -164,6 +164,9 @@ export async function updateDealStatusAction(
 
   if (!isValidUuid(dealId) || !DEAL_STATUSES.includes(status)) {
     return { ok: false, error: t.validation.invalidId };
+  }
+  if (profile.role === "employee") {
+    return { ok: false, error: t.common.noPermission };
   }
 
   const { data: existing } = await supabase

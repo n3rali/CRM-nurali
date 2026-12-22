@@ -1,6 +1,6 @@
 # Database and Security
 
-The database schema lives in [`supabase/migrations/20261221000001_init_schema.sql`](../supabase/migrations/20261221000001_init_schema.sql). It is idempotent and safe to re-run.
+The database schema lives in [`supabase/migrations/20261221000001_init_schema.sql`](../supabase/migrations/20261221000001_init_schema.sql) plus [`20261222000001_add_employee_role.sql`](../supabase/migrations/20261222000001_add_employee_role.sql) (employee role and role-tightened policies). Both are idempotent and safe to re-run in order.
 
 ## Entity relationship diagram
 
@@ -29,7 +29,7 @@ public.profiles ──────────────┐
 
 | Type | Values |
 |---|---|
-| `user_role` | `admin`, `manager` |
+| `user_role` | `admin`, `manager`, `employee` (added by `20261222000001_add_employee_role.sql`) |
 | `deal_status` | `new`, `in_progress`, `negotiation`, `completed`, `cancelled` |
 | `task_priority` | `low`, `medium`, `high`, `urgent` |
 | `customer_type` | `individual`, `company` |
@@ -148,19 +148,19 @@ RLS is enabled on all five tables. `anon` has all table privileges revoked; `aut
 | | `profiles_update_admin_or_self` | update | Using: `is_admin()` or own row. With check: admin, or own row keeping role and active state unchanged |
 | | `profiles_delete_admin` | delete | Admin and target is not self |
 | `customers` | `customers_select_active` | select | Active user role exists |
-| | `customers_insert_active` | insert | Active role and `created_by = auth.uid()` |
-| | `customers_update_active` | update | Active role (delete trigger still applies) |
+| | `customers_insert_active` | insert | Admin or manager and `created_by = auth.uid()` |
+| | `customers_update_active` | update | Admin or manager (delete trigger still applies) |
 | | (no delete policy) | delete | Denied for authenticated users; hard delete only via privileged service/SQL |
 | `deals` | `deals_select_own_or_admin` | select | `is_admin()` or active role and `manager_id = auth.uid()` |
-| | `deals_insert_own_or_admin` | insert | `is_admin()` or active role and `manager_id = auth.uid()` |
-| | `deals_update_own_or_admin` | update | Using and with check use the same admin-or-owner rule, so managers cannot reassign deals |
-| | `deals_delete_own_or_admin` | delete | Same admin-or-owner rule |
+| | `deals_insert_own_or_admin` | insert | `is_admin()` or manager and `manager_id = auth.uid()` |
+| | `deals_update_own_or_admin` | update | Using and with check: `is_admin()` or manager and `manager_id = auth.uid()` |
+| | `deals_delete_own_or_admin` | delete | Admin only (`is_admin()`) |
 | `tasks` | `tasks_select_own_or_admin` | select | `is_admin()` or active role and `assignee_id = auth.uid()` |
 | | `tasks_insert_own_or_admin` | insert | Same rule on insert |
 | | `tasks_update_own_or_admin` | update | Same rule on using and with check |
-| | `tasks_delete_own_or_admin` | delete | Same rule |
-| `customer_interactions` | `interactions_select_active` | select | Active role exists |
-| | `interactions_insert_active` | insert | Active role and `created_by = auth.uid()` |
+| | `tasks_delete_own_or_admin` | delete | Admin only (`is_admin()`) |
+| `customer_interactions` | `interactions_select_active` | select | Admin or manager |
+| | `interactions_insert_active` | insert | Admin or manager and `created_by = auth.uid()` |
 | | `interactions_delete_admin` | delete | `is_admin()` |
 
 ## Defense in depth
@@ -173,11 +173,13 @@ RLS is enabled on all five tables. `anon` has all table privileges revoked; `aut
 | Customer with active deal archived | `deleteCustomerAction` counts active deals first | `guard_customer_delete` trigger (security definer, sees all deals) |
 | Invalid status/amount/date | Server action validation (`validation.ts`) | Enums, checks, `closed_at` / `completed_at` constraints and triggers |
 | Inactive account keeps access | `loginAction` and `requireUser()` sign out inactive users | RLS helpers require `is_active = true` |
+| Employee works on deals or customers | Sidebar shows only Kanban/Tasks; `requireManager()` redirects to `/kanban`; deal/customer actions return `noPermission`; Kanban board is read-only | `deals_*` and `customers_*` write policies require manager/admin; interaction policies require manager/admin |
+| Manager tries to delete a deal, task, or customer | UI hides delete forms unless `role === "admin"`; delete actions require admin | `deals_delete_own_or_admin` and `tasks_delete_own_or_admin` are admin-only; customer soft delete is admin-only in the app, hard deletes were already denied |
 
 ## Applying the migration
 
 1. Supabase Dashboard → **SQL Editor** → **New query**.
-2. Paste the full migration file and click **Run**.
+2. Paste `20261221000001_init_schema.sql` and click **Run**, then paste `20261222000001_add_employee_role.sql` and click **Run** again.
 3. Verify tables:
 
 ```sql
@@ -227,4 +229,4 @@ The migration was executed against an embedded PostgreSQL (PGlite) instance with
 - hard delete denied for managers,
 - inactive users seeing no deals or tasks.
 
-The `create extension if not exists pgcrypto` statement was omitted in the embedded PGlite run (built-in `gen_random_uuid()` was used); on Supabase it executed normally. The migration is applied to cloud project `njyecmalqoejorzccvxr`; a verification query confirmed 5 tables, RLS enabled on all 5, 18 policies, and 8 triggers.
+The `create extension if not exists pgcrypto` statement was omitted in the embedded PGlite run (built-in `gen_random_uuid()` was used); on Supabase it executed normally. The initial migration is applied to cloud project `njyecmalqoejorzccvxr`; a verification query confirmed 5 tables, RLS enabled on all 5, 18 policies, and 8 triggers. The `employee` role migration is not yet applied to that cloud project and was not re-run in the embedded PGlite harness; apply it in the SQL Editor before assigning the `employee` role.

@@ -198,29 +198,13 @@
   }
 
   .num-dots {
-    --num-dot-color: var(--foreground);
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    background-image: radial-gradient(
-      circle at center,
-      var(--num-dot-color) 1.1px,
-      transparent 1.55px
-    );
-    background-size: 4.5px 4.5px;
-    -webkit-background-clip: text;
-    background-clip: text;
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
   }
 
   .num-dots-light {
-    --num-dot-color: #ffffff;
-  }
-
-  @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
-    .num-dots {
-      color: inherit;
-      -webkit-text-fill-color: currentColor;
-      background-image: none;
-    }
+    color: inherit;
   }
 
   .dot-bars {

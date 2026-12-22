@@ -7,7 +7,7 @@ import { ConfirmActionForm } from "@/components/ui/ConfirmActionForm";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { deleteDealAction, updateDealAction } from "@/lib/actions/deals";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import type { Customer, Deal, Profile } from "@/lib/types";
 import { isValidUuid } from "@/lib/validation";
@@ -17,7 +17,7 @@ export default async function EditDealPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { supabase, profile } = await requireUser();
+  const { supabase, profile } = await requireManager();
   const t = getDictionary(await getLocale());
   const { id } = await params;
   const isAdmin = profile.role === "admin";
@@ -69,15 +69,17 @@ export default async function EditDealPage({
           deal={dealData as Deal}
         />
         <div className="mt-6 border-t border-border pt-4">
-          <ConfirmActionForm
-            action={deleteDealAction}
-            confirmMessage={t.deals.deleteConfirm}
-            submitLabel={t.common.delete}
-            pendingLabel={t.common.loading}
-            className="space-y-2"
-          >
-            <input type="hidden" name="id" value={dealData.id} />
-          </ConfirmActionForm>
+          {isAdmin && (
+            <ConfirmActionForm
+              action={deleteDealAction}
+              confirmMessage={t.deals.deleteConfirm}
+              submitLabel={t.common.delete}
+              pendingLabel={t.common.loading}
+              className="space-y-2"
+            >
+              <input type="hidden" name="id" value={dealData.id} />
+            </ConfirmActionForm>
+          )}
         </div>
       </Card>
     </>

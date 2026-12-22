@@ -37,7 +37,7 @@ export default async function TasksPage({
   let query = supabase
     .from("tasks")
     .select(
-      "id, title, due_at, priority, is_completed, assignee_id, created_at, profiles(full_name, email)",
+      "id, title, due_at, priority, is_completed, assignee_id, created_at, profiles!tasks_assignee_id_fkey(full_name, email)",
     )
     .order("is_completed", { ascending: true })
     .order("due_at", { ascending: true, nullsFirst: false });

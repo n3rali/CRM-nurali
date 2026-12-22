@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Select } from "@/components/ui/Select";
 import { DealStatusBadge } from "@/components/ui/StatusBadge";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { formatDate, formatMoney } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { DEAL_STATUSES, type Customer, type Deal, type DealStatus } from "@/lib/types";
@@ -16,7 +16,7 @@ export default async function DealsPage({
 }: {
   searchParams: Promise<{ status?: string; customer?: string }>;
 }) {
-  const { supabase } = await requireUser();
+  const { supabase } = await requireManager();
   const locale = await getLocale();
   const t = getDictionary(locale);
   const params = await searchParams;

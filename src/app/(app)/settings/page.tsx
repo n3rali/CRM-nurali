@@ -5,11 +5,11 @@ import { Input } from "@/components/ui/Input";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Select } from "@/components/ui/Select";
 import { updatePasswordAction, updateProfileAction } from "@/lib/actions/settings";
-import { requireUser } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
 
 export default async function SettingsPage() {
-  const { profile } = await requireUser();
+  const { profile } = await requireManager();
   const locale = await getLocale();
   const t = getDictionary(locale);
 

@@ -157,21 +157,19 @@ export async function deleteTaskAction(
   formData: FormData,
 ): Promise<ActionState> {
   const t = getDictionary(await getLocale());
-  const { supabase, user, profile } = await requireUser();
+  const { supabase, profile } = await requireUser();
   const id = asString(formData.get("id"));
 
   if (!isValidUuid(id)) return { ok: false, error: t.validation.invalidId };
+  if (profile.role !== "admin") return { ok: false, error: t.common.noPermission };
 
   const { data: existing } = await supabase
     .from("tasks")
-    .select("id, assignee_id")
+    .select("id")
     .eq("id", id)
     .maybeSingle();
 
   if (!existing) return { ok: false, error: t.tasks.notFound };
-  if (profile.role !== "admin" && existing.assignee_id !== user.id) {
-    return { ok: false, error: t.common.error };
-  }
 
   const { error } = await supabase.from("tasks").delete().eq("id", id);
 

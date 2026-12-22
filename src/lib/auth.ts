@@ -1,6 +1,10 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import type { Profile } from "@/lib/types";
+import type { Profile, UserRole } from "@/lib/types";
+
+export function roleHome(role: UserRole) {
+  return role === "employee" ? "/kanban" : "/dashboard";
+}
 
 export async function getCurrentProfile() {
   const supabase = await createClient();
@@ -36,11 +40,21 @@ export async function requireUser() {
   return { supabase: ctx.supabase, user: ctx.user, profile: ctx.profile };
 }
 
+export async function requireManager(redirectTo = "/kanban") {
+  const ctx = await requireUser();
+
+  if (ctx.profile.role === "employee") {
+    redirect(redirectTo);
+  }
+
+  return ctx;
+}
+
 export async function requireAdmin() {
   const ctx = await requireUser();
 
   if (ctx.profile.role !== "admin") {
-    redirect("/dashboard");
+    redirect(roleHome(ctx.profile.role));
   }
 
   return ctx;
