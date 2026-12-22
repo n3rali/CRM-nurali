@@ -65,10 +65,11 @@ export function DealForm({
           <Input
             id="amount"
             name="amount"
-            type="number"
-            min="0"
-            step="0.01"
-            defaultValue={deal?.amount ?? 0}
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            placeholder="0"
+            defaultValue={deal ? String(deal.amount) : ""}
             required
           />
         </FormField>

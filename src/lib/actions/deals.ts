@@ -6,14 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { DEAL_STATUSES } from "@/lib/types";
 import type { ActionState, DealStatus } from "@/lib/types";
-import { asString, isValidUuid } from "@/lib/validation";
-
-function parseAmount(value: string) {
-  const normalized = value.replace(",", ".");
-  if (!normalized) return NaN;
-  const amount = Number(normalized);
-  return Number.isFinite(amount) ? amount : NaN;
-}
+import { asString, isValidUuid, parseAmount } from "@/lib/validation";
 
 function revalidateDeals() {
   revalidatePath("/deals");
