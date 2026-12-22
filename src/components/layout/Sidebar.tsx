@@ -42,6 +42,7 @@ export function Sidebar({
     { href: "/kanban", label: dictionary.nav.kanban, icon: "kanban" },
     { href: "/tasks", label: dictionary.nav.tasks, icon: "tasks" },
     { href: "/analytics", label: dictionary.nav.analytics, icon: "analytics" },
+    { href: "/simulation", label: dictionary.nav.simulation, icon: "simulation" },
   ];
 
   const secondaryItems: NavItem[] = [
