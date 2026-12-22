@@ -1,4 +1,5 @@
-import { AnalyticsCharts, type MonthlySale } from "@/components/analytics/AnalyticsCharts";
+import type { MonthlySale } from "@/components/analytics/AnalyticsCharts";
+import { LazyAnalyticsCharts } from "@/components/analytics/LazyAnalyticsCharts";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -131,7 +132,7 @@ export default async function AnalyticsPage() {
         />
       </div>
 
-      <AnalyticsCharts
+      <LazyAnalyticsCharts
         monthly={monthly}
         statusData={statusData}
         dictionary={t}

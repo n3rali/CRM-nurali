@@ -72,7 +72,6 @@
   --radius-card: var(--radius);
   --radius-field: var(--radius-field);
   --font-sans: var(--font-manrope);
-  --font-mono: var(--font-geist-mono);
 }
 
 @layer base {

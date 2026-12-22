@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AnalyticsCharts, type MonthlySale } from "@/components/analytics/AnalyticsCharts";
+import type { MonthlySale } from "@/components/analytics/AnalyticsCharts";
+import { LazyAnalyticsCharts } from "@/components/analytics/LazyAnalyticsCharts";
 import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -229,7 +230,7 @@ export default async function SimulationPage() {
         />
       </div>
 
-      <AnalyticsCharts
+      <LazyAnalyticsCharts
         monthly={monthly}
         statusData={statusData}
         dictionary={t}
