@@ -1,6 +1,16 @@
 # CRM Management System
 
-Full-stack CRM for managing customers, sales deals, a Kanban pipeline, employee tasks, and performance analytics. Built for the CRM practical assignment with Next.js 16, React 19, TypeScript, Tailwind CSS 4, and Supabase (PostgreSQL + Auth).
+## Қазақша
+
+Клиенттерді, сату мәмілелерін, Kanban-воронканы, қызметкерлер тапсырмаларын және өнімділік аналитикасын басқаруға арналған full-stack CRM жүйесі. CRM пәнінің практикалық тапсырмасы үшін Next.js 16, React 19, TypeScript, Tailwind CSS 4 және Supabase (PostgreSQL + Auth) технологияларымен жасалған. Интерфейс қазақ (әдепкі) және орыс тілдерін қолдайды.
+
+## English
+
+Full-stack CRM for managing customers, sales deals, a Kanban pipeline, employee tasks, and performance analytics. Built for the CRM practical assignment with Next.js 16, React 19, TypeScript, Tailwind CSS 4, and Supabase (PostgreSQL + Auth). The interface supports Kazakh (default) and Russian.
+
+## Русский
+
+Full-stack CRM-система для управления клиентами, сделками, Kanban-воронкой, задачами сотрудников и аналитикой эффективности. Создана для практического задания по CRM с использованием Next.js 16, React 19, TypeScript, Tailwind CSS 4 и Supabase (PostgreSQL + Auth). Интерфейс поддерживает казахский (по умолчанию) и русский языки.
 
 **Live production:** <https://crm-nurali.vercel.app>
 
