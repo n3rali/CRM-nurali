@@ -1,8 +1,6 @@
-import Link from "next/link";
 import type { MonthlySale } from "@/components/analytics/AnalyticsCharts";
 import { LazyAnalyticsCharts } from "@/components/analytics/LazyAnalyticsCharts";
 import { Badge } from "@/components/ui/Badge";
-import { buttonStyles } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -448,12 +446,6 @@ export default async function SimulationPage() {
         </Card>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted">{t.simulation.notice}</p>
-        <Link href="/analytics" className={buttonStyles("secondary", "", "sm")}>
-          {t.nav.analytics}
-        </Link>
-      </div>
     </>
   );
 }

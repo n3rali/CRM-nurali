@@ -5,25 +5,25 @@ import { redirect } from "next/navigation";
 import { roleHome } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
+import { safeInternalPath } from "@/lib/security";
 import { asString, isEmail } from "@/lib/validation";
 import type { ActionState } from "@/lib/types";
 
 async function getOrigin() {
-  const store = await headers();
-  const origin = store.get("origin");
-  if (origin) return origin;
+  // Prefer the configured site origin so email links never depend on
+  // attacker-controllable request headers (Supabase still enforces its
+  // own redirect allow-list as a second layer).
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+  if (configured) return configured;
 
+  const store = await headers();
   const host = store.get("x-forwarded-host") ?? store.get("host");
   if (host) {
     const proto = store.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
     return `${proto}://${host}`;
   }
 
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-}
-
-function safeNext(value: string) {
-  return value.startsWith("/") && !value.startsWith("//") ? value : "/dashboard";
+  return "http://localhost:3000";
 }
 
 function authError(message: string, t: ReturnType<typeof getDictionary>) {
@@ -41,7 +41,8 @@ function authError(message: string, t: ReturnType<typeof getDictionary>) {
     return t.auth.invalidEmail;
   }
 
-  return message || t.auth.genericError;
+  // Never echo raw provider/internal messages back to the client.
+  return t.auth.genericError;
 }
 
 export async function loginAction(
@@ -51,7 +52,7 @@ export async function loginAction(
   const t = getDictionary(await getLocale());
   const email = asString(formData.get("email")).toLowerCase();
   const password = String(formData.get("password") ?? "");
-  const next = safeNext(asString(formData.get("next")));
+  const next = safeInternalPath(asString(formData.get("next")), "/dashboard");
 
   if (!email) return { ok: false, error: t.auth.emailRequired };
   if (!isEmail(email)) return { ok: false, error: t.auth.invalidEmail };

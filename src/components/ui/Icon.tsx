@@ -6,6 +6,7 @@ export type IconName =
   | "deals"
   | "kanban"
   | "tasks"
+  | "calendar"
   | "analytics"
   | "admin"
   | "settings"
@@ -57,6 +58,12 @@ const paths: Record<IconName, ReactNode> = {
     <>
       <rect x="3" y="3" width="18" height="18" rx="4" />
       <path d="m8 12 3 3 5-6" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="3" />
+      <path d="M16 3v4M8 3v4M3 11h18" />
     </>
   ),
   analytics: (

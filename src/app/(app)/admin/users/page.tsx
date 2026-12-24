@@ -46,14 +46,14 @@ export default async function AdminUsersPage() {
           {t.admin.users}
         </h2>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="border-b border-border bg-surface-low/70 text-[11px] uppercase tracking-[0.09em] text-muted">
               <tr>
-                <th className="px-3 py-3.5 font-bold">{t.admin.user}</th>
-                <th className="px-3 py-3.5 font-bold">{t.admin.email}</th>
-                <th className="px-3 py-3.5 font-bold">{t.admin.role}</th>
-                <th className="px-3 py-3.5 font-bold">{t.admin.status}</th>
-                <th className="px-3 py-3.5 font-bold">{t.common.createdAt}</th>
+                <th className="px-4 py-3.5 font-bold">{t.admin.user}</th>
+                <th className="px-4 py-3.5 font-bold">{t.admin.email}</th>
+                <th className="px-4 py-3.5 font-bold">{t.admin.role}</th>
+                <th className="px-4 py-3.5 font-bold">{t.admin.status}</th>
+                <th className="px-4 py-3.5 font-bold">{t.common.createdAt}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/70">
@@ -61,16 +61,14 @@ export default async function AdminUsersPage() {
                 const isSelf = item.id === user.id;
                 return (
                   <tr key={item.id} className="align-top transition-colors hover:bg-white/60">
-                    <td className="px-3 py-3.5 font-medium">
-                      {item.full_name || "—"}
-                      {isSelf && (
-                        <span className="ml-2 inline-flex">
-                          <Badge tone="info">{t.admin.user}</Badge>
-                        </span>
-                      )}
+                    <td className="px-4 py-4 font-medium">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span>{item.full_name || "—"}</span>
+                        {isSelf && <Badge tone="info">{t.admin.user}</Badge>}
+                      </div>
                     </td>
-                    <td className="px-3 py-3.5 text-muted">{item.email}</td>
-                    <td className="px-3 py-3.5">
+                    <td className="break-all px-4 py-4 text-muted">{item.email}</td>
+                    <td className="px-4 py-4">
                       {isSelf ? (
                         <Badge tone="purple">
                           {item.role === "admin"
@@ -85,10 +83,10 @@ export default async function AdminUsersPage() {
                           submitLabel={t.common.save}
                           pendingLabel={t.common.saving}
                           submitSize="sm"
-                          className="flex flex-wrap items-start gap-2"
+                          className="flex flex-nowrap items-center gap-2"
                         >
                           <input type="hidden" name="userId" value={item.id} />
-                          <div className="w-36">
+                          <div className="w-32 shrink-0">
                             <Select
                               name="role"
                               defaultValue={item.role}
@@ -102,8 +100,8 @@ export default async function AdminUsersPage() {
                         </ActionForm>
                       )}
                     </td>
-                    <td className="px-3 py-3.5">
-                      <div className="space-y-2">
+                    <td className="px-4 py-4">
+                      <div className="flex flex-col items-start gap-2">
                         <Badge tone={item.is_active ? "success" : "danger"} dot>
                           {item.is_active ? t.admin.active : t.admin.inactive}
                         </Badge>
@@ -126,7 +124,7 @@ export default async function AdminUsersPage() {
                         )}
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3.5 text-muted">
+                    <td className="whitespace-nowrap px-4 py-4 text-muted">
                       {formatDate(item.created_at, locale)}
                     </td>
                   </tr>

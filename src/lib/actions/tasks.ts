@@ -10,6 +10,7 @@ import { asString, isValidUuid, parseOptionalDate } from "@/lib/validation";
 
 function revalidateTasks() {
   revalidatePath("/tasks");
+  revalidatePath("/calendar");
   revalidatePath("/dashboard");
   revalidatePath("/analytics");
 }
@@ -24,6 +25,8 @@ export async function createTaskAction(
   const description = asString(formData.get("description"));
   const assigneeInput = asString(formData.get("assigneeId"));
   const assigneeId = profile.role === "admin" ? assigneeInput || user.id : user.id;
+  const isManager = profile.role === "admin" || profile.role === "manager";
+  const customerInput = isManager ? asString(formData.get("customerId")) : "";
   const priority = asString(formData.get("priority")) as TaskPriority;
   const dueValue = asString(formData.get("dueAt"));
   const dueAt = parseOptionalDate(dueValue);
@@ -32,6 +35,9 @@ export async function createTaskAction(
   if (title.length > 200) return { ok: false, error: t.validation.nameLength };
   if (description.length > 2000) return { ok: false, error: t.validation.tooLong };
   if (!isValidUuid(assigneeId)) return { ok: false, error: t.validation.required };
+  if (customerInput && !isValidUuid(customerInput)) {
+    return { ok: false, error: t.validation.required };
+  }
   if (!TASK_PRIORITIES.includes(priority)) {
     return { ok: false, error: t.validation.required };
   }
@@ -41,6 +47,7 @@ export async function createTaskAction(
     title,
     description: description || null,
     assignee_id: assigneeId,
+    customer_id: customerInput || null,
     priority,
     due_at: dueAt,
     created_by: user.id,
@@ -92,8 +99,13 @@ export async function updateTaskAction(
 
   const assigneeId =
     profile.role === "admin" ? assigneeInput || existing.assignee_id : user.id;
+  const isManager = profile.role === "admin" || profile.role === "manager";
+  const customerInput = isManager ? asString(formData.get("customerId")) : "";
 
   if (!isValidUuid(assigneeId)) return { ok: false, error: t.validation.required };
+  if (customerInput && !isValidUuid(customerInput)) {
+    return { ok: false, error: t.validation.required };
+  }
 
   const { error } = await supabase
     .from("tasks")
@@ -104,6 +116,7 @@ export async function updateTaskAction(
       priority,
       due_at: dueAt,
       is_completed: isCompleted,
+      ...(isManager ? { customer_id: customerInput || null } : {}),
     })
     .eq("id", id);
 

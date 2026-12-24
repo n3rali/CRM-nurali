@@ -5,13 +5,14 @@ import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { toDateTimeLocal } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
-import { TASK_PRIORITIES, type Profile, type Task } from "@/lib/types";
+import { TASK_PRIORITIES, type Customer, type Profile, type Task } from "@/lib/types";
 
 export function TaskForm({
   action,
   dictionary: t,
   submitLabel,
   managers,
+  customers,
   isAdmin,
   currentUserName,
   task,
@@ -20,6 +21,7 @@ export function TaskForm({
   dictionary: Dictionary;
   submitLabel: string;
   managers: Pick<Profile, "id" | "full_name" | "email">[];
+  customers?: Pick<Customer, "id" | "full_name">[];
   isAdmin: boolean;
   currentUserName: string;
   task?: Task;
@@ -81,6 +83,18 @@ export function TaskForm({
         ) : (
           <FormField label={t.tasks.assignee} htmlFor="assigneeReadOnly">
             <Input id="assigneeReadOnly" value={currentUserName} readOnly disabled />
+          </FormField>
+        )}
+        {customers && (
+          <FormField label={t.tasks.customer} htmlFor="customerId">
+            <Select id="customerId" name="customerId" defaultValue={task?.customer_id ?? ""}>
+              <option value="">{t.tasks.noCustomer}</option>
+              {customers.map((customer) => (
+                <option key={customer.id} value={customer.id}>
+                  {customer.full_name}
+                </option>
+              ))}
+            </Select>
           </FormField>
         )}
         {task && (

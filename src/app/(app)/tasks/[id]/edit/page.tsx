@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { deleteTaskAction, updateTaskAction } from "@/lib/actions/tasks";
 import { requireUser } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
-import type { Profile, Task } from "@/lib/types";
+import type { Customer, Profile, Task } from "@/lib/types";
 import { isValidUuid } from "@/lib/validation";
 
 export default async function EditTaskPage({
@@ -21,6 +21,7 @@ export default async function EditTaskPage({
   const t = getDictionary(await getLocale());
   const { id } = await params;
   const isAdmin = profile.role === "admin";
+  const isManager = isAdmin || profile.role === "manager";
 
   if (!isValidUuid(id)) notFound();
 
@@ -32,13 +33,22 @@ export default async function EditTaskPage({
 
   if (!taskData) notFound();
 
-  const { data } = isAdmin
-    ? await supabase
-        .from("profiles")
-        .select("id, full_name, email")
-        .eq("is_active", true)
-        .order("full_name", { ascending: true })
-    : { data: [] };
+  const [profilesResult, customersResult] = await Promise.all([
+    isAdmin
+      ? supabase
+          .from("profiles")
+          .select("id, full_name, email")
+          .eq("is_active", true)
+          .order("full_name", { ascending: true })
+      : Promise.resolve({ data: [] }),
+    isManager
+      ? supabase
+          .from("customers")
+          .select("id, full_name")
+          .is("deleted_at", null)
+          .order("full_name", { ascending: true })
+      : Promise.resolve({ data: [] }),
+  ]);
 
   return (
     <>
@@ -56,7 +66,12 @@ export default async function EditTaskPage({
           action={updateTaskAction}
           dictionary={t}
           submitLabel={t.common.save}
-          managers={(data ?? []) as Pick<Profile, "id" | "full_name" | "email">[]}
+          managers={(profilesResult.data ?? []) as Pick<Profile, "id" | "full_name" | "email">[]}
+          customers={
+            isManager
+              ? ((customersResult.data ?? []) as Pick<Customer, "id" | "full_name">[])
+              : undefined
+          }
           isAdmin={isAdmin}
           currentUserName={profile.full_name || profile.email}
           task={taskData as Task}

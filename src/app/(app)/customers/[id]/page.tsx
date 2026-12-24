@@ -10,6 +10,7 @@ import { FormField } from "@/components/ui/FormField";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Select } from "@/components/ui/Select";
+import { StatCard } from "@/components/ui/StatCard";
 import { DealStatusBadge } from "@/components/ui/StatusBadge";
 import { Textarea } from "@/components/ui/Textarea";
 import { addInteractionAction, deleteCustomerAction } from "@/lib/actions/customers";
@@ -17,6 +18,7 @@ import { requireManager } from "@/lib/auth";
 import { formatDate, formatDateTime, formatMoney } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import {
+  ACTIVE_DEAL_STATUSES,
   INTERACTION_TYPES,
   type Customer,
   type CustomerInteraction,
@@ -63,6 +65,9 @@ export default async function CustomerDetailsPage({
 
   const deals = (dealsResult.data ?? []) as unknown as Deal[];
   const interactions = (interactionsResult.data ?? []) as unknown as CustomerInteraction[];
+  const activeDealsValue = deals
+    .filter((deal) => ACTIVE_DEAL_STATUSES.includes(deal.status))
+    .reduce((sum, deal) => sum + Number(deal.amount), 0);
 
   return (
     <>
@@ -81,6 +86,21 @@ export default async function CustomerDetailsPage({
           </>
         }
       />
+
+      <div className="mb-4 grid gap-4 sm:grid-cols-3">
+        <StatCard label={t.analytics.totalDeals} value={deals.length} icon="deals" />
+        <StatCard
+          label={t.analytics.activeDealsValue}
+          value={formatMoney(activeDealsValue)}
+          icon="analytics"
+          tone="lime"
+        />
+        <StatCard
+          label={t.customers.interactionsCount}
+          value={interactions.length}
+          icon="inbox"
+        />
+      </div>
 
       <div className="grid gap-4">
         <Card>

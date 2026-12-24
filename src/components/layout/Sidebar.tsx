@@ -42,6 +42,7 @@ export function Sidebar({
     ? [
         { href: "/kanban", label: dictionary.nav.kanban, icon: "kanban" },
         { href: "/tasks", label: dictionary.nav.tasks, icon: "tasks" },
+        { href: "/calendar", label: dictionary.nav.calendar, icon: "calendar" },
       ]
     : [
         { href: "/dashboard", label: dictionary.nav.dashboard, icon: "dashboard" },
@@ -49,6 +50,7 @@ export function Sidebar({
         { href: "/deals", label: dictionary.nav.deals, icon: "deals" },
         { href: "/kanban", label: dictionary.nav.kanban, icon: "kanban" },
         { href: "/tasks", label: dictionary.nav.tasks, icon: "tasks" },
+        { href: "/calendar", label: dictionary.nav.calendar, icon: "calendar" },
         { href: "/analytics", label: dictionary.nav.analytics, icon: "analytics" },
         { href: "/simulation", label: dictionary.nav.simulation, icon: "simulation" },
       ];

@@ -7,20 +7,30 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { createTaskAction } from "@/lib/actions/tasks";
 import { requireUser } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
-import type { Profile } from "@/lib/types";
+import type { Customer, Profile } from "@/lib/types";
 
 export default async function NewTaskPage() {
   const { supabase, profile } = await requireUser();
   const t = getDictionary(await getLocale());
   const isAdmin = profile.role === "admin";
+  const isManager = isAdmin || profile.role === "manager";
 
-  const { data } = isAdmin
-    ? await supabase
-        .from("profiles")
-        .select("id, full_name, email")
-        .eq("is_active", true)
-        .order("full_name", { ascending: true })
-    : { data: [] };
+  const [profilesResult, customersResult] = await Promise.all([
+    isAdmin
+      ? supabase
+          .from("profiles")
+          .select("id, full_name, email")
+          .eq("is_active", true)
+          .order("full_name", { ascending: true })
+      : Promise.resolve({ data: [] }),
+    isManager
+      ? supabase
+          .from("customers")
+          .select("id, full_name")
+          .is("deleted_at", null)
+          .order("full_name", { ascending: true })
+      : Promise.resolve({ data: [] }),
+  ]);
 
   return (
     <>
@@ -38,7 +48,12 @@ export default async function NewTaskPage() {
           action={createTaskAction}
           dictionary={t}
           submitLabel={t.common.save}
-          managers={(data ?? []) as Pick<Profile, "id" | "full_name" | "email">[]}
+          managers={(profilesResult.data ?? []) as Pick<Profile, "id" | "full_name" | "email">[]}
+          customers={
+            isManager
+              ? ((customersResult.data ?? []) as Pick<Customer, "id" | "full_name">[])
+              : undefined
+          }
           isAdmin={isAdmin}
           currentUserName={profile.full_name || profile.email}
         />

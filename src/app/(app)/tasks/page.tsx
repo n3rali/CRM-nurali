@@ -37,7 +37,7 @@ export default async function TasksPage({
   let query = supabase
     .from("tasks")
     .select(
-      "id, title, due_at, priority, is_completed, assignee_id, created_at, profiles!tasks_assignee_id_fkey(full_name, email)",
+      "id, title, due_at, priority, is_completed, assignee_id, customer_id, created_at, profiles!tasks_assignee_id_fkey(full_name, email), customers!tasks_customer_id_fkey(full_name)",
     )
     .order("is_completed", { ascending: true })
     .order("due_at", { ascending: true, nullsFirst: false });
@@ -150,6 +150,7 @@ export default async function TasksPage({
               <tr>
                 <th className="px-4 py-3 font-medium">{t.tasks.name}</th>
                 <th className="px-4 py-3 font-medium">{t.tasks.assignee}</th>
+                <th className="px-4 py-3 font-medium">{t.tasks.customer}</th>
                 <th className="px-4 py-3 font-medium">{t.tasks.priority}</th>
                 <th className="px-4 py-3 font-medium">{t.tasks.dueAt}</th>
                 <th className="px-4 py-3 font-medium">{t.tasks.filterStatus}</th>
@@ -165,6 +166,7 @@ export default async function TasksPage({
                     <td className="px-4 py-3.5 text-muted">
                       {task.profiles?.full_name || task.profiles?.email || "—"}
                     </td>
+                    <td className="px-4 py-3.5 text-muted">{task.customers?.full_name ?? "—"}</td>
                     <td className="px-4 py-3.5">
                       <PriorityBadge priority={task.priority} dictionary={t} />
                     </td>
@@ -183,8 +185,8 @@ export default async function TasksPage({
                         {task.is_completed ? t.tasks.completed : t.tasks.pending}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3.5">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <td className="whitespace-nowrap px-4 py-3.5 align-top">
+                      <div className="flex flex-col items-start gap-2">
                         <ActionForm
                           action={toggleTaskAction}
                           submitLabel={task.is_completed ? t.tasks.markIncomplete : t.tasks.markComplete}

@@ -61,6 +61,7 @@ export interface Task {
   description: string | null;
   assignee_id: string;
   created_by: string | null;
+  customer_id: string | null;
   due_at: string | null;
   priority: TaskPriority;
   is_completed: boolean;
@@ -68,6 +69,7 @@ export interface Task {
   created_at: string;
   updated_at: string;
   profiles?: { full_name: string; email: string } | null;
+  customers?: { full_name: string } | null;
 }
 
 export interface CustomerInteraction {
