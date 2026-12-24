@@ -13,11 +13,15 @@
   --primary: #1d3b2a;
   --primary-hover: #142c1f;
   --primary-foreground: #f5f8f1;
+  --primary-on: #c9f23c;
   --accent: #c9f23c;
   --accent-foreground: #17220e;
   --accent-soft: #eaf7bd;
   --danger: #9e3a2e;
   --danger-hover: #853027;
+  --danger-solid: #9e3a2e;
+  --danger-solid-hover: #853027;
+  --danger-on: #ffffff;
   --danger-container: #f7ddd7;
   --success: #3b6f33;
   --success-container: #e3f4c4;
@@ -33,8 +37,65 @@
   --chart-negotiation: #a892d4;
   --chart-completed: #8ec65f;
   --chart-cancelled: #e48d7f;
+  --chart-muted: #a8b0a4;
+  --dot: rgba(22, 32, 26, 0.13);
+  --panel-border: rgba(255, 255, 255, 0.85);
+  --panel-inset-border: rgba(255, 255, 255, 0.75);
+  --panel-inset-bg: rgba(248, 248, 244, 0.55);
+  --panel-inset-shadow: rgba(255, 255, 255, 0.7);
+  --empty-bg: rgba(255, 255, 255, 0.4);
+  --field-bg: rgba(255, 255, 255, 0.72);
+  --field-focus-bg: #ffffff;
   --radius: 1.5rem;
   --radius-field: 0.95rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0f1511;
+  --surface: #18211b;
+  --surface-low: #131b16;
+  --surface-high: #243028;
+  --foreground: #edf3ec;
+  --muted: #9aa89d;
+  --border: #2c382f;
+  --outline: #46564a;
+  --primary: #c9f23c;
+  --primary-hover: #d6f862;
+  --primary-foreground: #17220e;
+  --primary-on: #17220e;
+  --accent: #c9f23c;
+  --accent-foreground: #17220e;
+  --accent-soft: #2b371f;
+  --danger: #f08a7c;
+  --danger-hover: #f6a396;
+  --danger-solid: #b84a3f;
+  --danger-solid-hover: #c65a4d;
+  --danger-on: #ffffff;
+  --danger-container: #3a211d;
+  --success: #8fd17f;
+  --success-container: #1e3320;
+  --warning: #f0c56a;
+  --warning-container: #3a2f18;
+  --info: #8cc6e8;
+  --info-container: #1c2f3a;
+  --violet: #c3a9ef;
+  --violet-container: #2c2440;
+  --chart: #8fc46c;
+  --chart-new: #8fb6cc;
+  --chart-progress: #ecc06a;
+  --chart-negotiation: #a892d4;
+  --chart-completed: #8ec65f;
+  --chart-cancelled: #e48d7f;
+  --chart-muted: #94a096;
+  --dot: rgba(255, 255, 255, 0.1);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-inset-border: rgba(255, 255, 255, 0.08);
+  --panel-inset-bg: rgba(255, 255, 255, 0.03);
+  --panel-inset-shadow: rgba(255, 255, 255, 0.04);
+  --empty-bg: rgba(255, 255, 255, 0.03);
+  --field-bg: rgba(255, 255, 255, 0.06);
+  --field-focus-bg: #1f2a22;
 }
 
 @theme inline {
@@ -49,11 +110,15 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-on: var(--primary-on);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
+  --color-danger-solid: var(--danger-solid);
+  --color-danger-solid-hover: var(--danger-solid-hover);
+  --color-danger-on: var(--danger-on);
   --color-danger-container: var(--danger-container);
   --color-success: var(--success);
   --color-success-container: var(--success-container);
@@ -83,7 +148,7 @@
     background-color: var(--background);
     background-image: radial-gradient(
       circle at 1px 1px,
-      rgba(22, 32, 26, 0.13) 1px,
+      var(--dot) 1px,
       transparent 1.5px
     );
     background-size: 22px 22px;
@@ -117,7 +182,7 @@
   .panel {
     position: relative;
     border-radius: var(--radius);
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--panel-border);
     background-color: var(--surface);
     box-shadow:
       0 1px 2px rgba(21, 31, 24, 0.04),
@@ -131,16 +196,16 @@
     justify-content: center;
     border-radius: var(--radius);
     border: 1px dashed color-mix(in srgb, var(--outline) 65%, transparent);
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: var(--empty-bg);
     padding: 2.5rem 1.5rem;
     text-align: center;
   }
 
   .panel-inset {
     border-radius: var(--radius);
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    background-color: rgba(248, 248, 244, 0.55);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--panel-inset-border);
+    background-color: var(--panel-inset-bg);
+    box-shadow: inset 0 1px 0 var(--panel-inset-shadow);
   }
 
   .panel-hero {
@@ -218,7 +283,7 @@
     width: 100%;
     border-radius: var(--radius-field);
     border: 1px solid var(--border);
-    background-color: rgba(255, 255, 255, 0.72);
+    background-color: var(--field-bg);
     color: var(--foreground);
     box-shadow: inset 0 1px 2px rgba(21, 31, 24, 0.04);
     outline: none;
@@ -234,7 +299,7 @@
 
   .field:focus {
     border-color: var(--primary);
-    background-color: #ffffff;
+    background-color: var(--field-focus-bg);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent);
   }
 

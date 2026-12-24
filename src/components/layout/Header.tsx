@@ -4,8 +4,10 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { logoutAction } from "@/lib/actions/auth";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import type { Theme } from "@/lib/theme";
 import type { Profile } from "@/lib/types";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 
 function initials(name: string, email: string) {
   const source = name.trim() || email;
@@ -17,12 +19,14 @@ function initials(name: string, email: string) {
 export function Header({
   dictionary,
   locale,
+  theme,
   profile,
   menuOpen,
   onMenuClick,
 }: {
   dictionary: Dictionary;
   locale: Locale;
+  theme: Theme;
   profile: Profile;
   menuOpen: boolean;
   onMenuClick: () => void;
@@ -43,14 +47,14 @@ export function Header({
           onClick={onMenuClick}
           aria-label={dictionary.common.openMenu}
           aria-expanded={menuOpen}
-          className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-white/80 bg-surface text-foreground shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)] transition-colors hover:bg-white md:hidden"
+          className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-border bg-surface text-foreground shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)] transition-colors hover:bg-surface-high md:hidden"
         >
           <Icon name="menu" className="h-5 w-5" />
         </button>
-        <div className="hidden min-w-0 items-center gap-3 rounded-full border border-white/80 bg-surface/75 py-1.5 pl-1.5 pr-4 shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)] md:flex">
+        <div className="hidden min-w-0 items-center gap-3 rounded-full border border-border bg-surface/75 py-1.5 pl-1.5 pr-4 shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)] md:flex">
           <span
             aria-hidden="true"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-xs font-extrabold text-accent"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-xs font-extrabold text-primary-on"
           >
             {initials(profile.full_name, profile.email)}
           </span>
@@ -64,6 +68,12 @@ export function Header({
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
+        <ThemeToggle
+          theme={theme}
+          label={dictionary.settings.theme}
+          lightLabel={dictionary.settings.themeLight}
+          darkLabel={dictionary.settings.themeDark}
+        />
         <LocaleSwitcher locale={locale} label={dictionary.settings.language} />
         <form action={logoutAction}>
           <Button type="submit" variant="secondary" size="sm">

@@ -104,8 +104,8 @@ function KanbanColumn({
   return (
     <section
       ref={setNodeRef}
-      className={`w-[280px] shrink-0 rounded-card border border-white/70 p-3 transition-colors xl:w-auto xl:flex-1 ${
-        isOver ? "bg-accent-soft/70 ring-2 ring-accent" : "bg-white/40"
+      className={`w-[280px] shrink-0 rounded-card border border-border p-3 transition-colors xl:w-auto xl:flex-1 ${
+        isOver ? "bg-accent-soft/70 ring-2 ring-accent" : "bg-surface/55"
       }`}
     >
       <div className="mb-3 flex items-center justify-between gap-2 px-1 pt-1">

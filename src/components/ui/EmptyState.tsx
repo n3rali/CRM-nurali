@@ -15,7 +15,7 @@ export function EmptyState({
     <div
       className={`empty-state ${className}`}
     >
-      <span className="grid h-12 w-12 place-items-center rounded-full border border-white/80 bg-surface text-muted shadow-[0_8px_20px_-16px_rgba(21,31,24,0.4)]">
+      <span className="grid h-12 w-12 place-items-center rounded-full border border-border bg-surface text-muted shadow-[0_8px_20px_-16px_rgba(21,31,24,0.4)]">
         <svg
           viewBox="0 0 24 24"
           fill="none"

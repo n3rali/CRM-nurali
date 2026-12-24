@@ -16,7 +16,7 @@ export function PageHeader({
           {title}
         </h1>
         {description && (
-          <p className="mt-2.5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/80 bg-surface/85 px-3.5 py-1.5 text-xs font-medium leading-relaxed text-muted shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)]">
+          <p className="mt-2.5 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/85 px-3.5 py-1.5 text-xs font-medium leading-relaxed text-muted shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
             {description}
           </p>

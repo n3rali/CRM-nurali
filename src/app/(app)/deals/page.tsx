@@ -123,7 +123,7 @@ export default async function DealsPage({
             </thead>
             <tbody className="divide-y divide-border/70">
               {deals.map((deal) => (
-                <tr key={deal.id} className="transition-colors hover:bg-white/60">
+                <tr key={deal.id} className="transition-colors hover:bg-surface-high/60">
                   <td className="px-4 py-3.5 font-medium text-foreground">{deal.title}</td>
                   <td className="px-4 py-3.5 text-muted">{deal.customers?.full_name ?? "—"}</td>
                   <td className="px-4 py-3.5 text-muted">

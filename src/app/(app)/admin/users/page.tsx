@@ -60,7 +60,7 @@ export default async function AdminUsersPage() {
               {users.map((item) => {
                 const isSelf = item.id === user.id;
                 return (
-                  <tr key={item.id} className="align-top transition-colors hover:bg-white/60">
+                  <tr key={item.id} className="align-top transition-colors hover:bg-surface-high/60">
                     <td className="px-4 py-4 font-medium">
                       <div className="flex flex-wrap items-center gap-2">
                         <span>{item.full_name || "—"}</span>

@@ -15,14 +15,14 @@ export function LocaleSwitcher({ locale, label }: { locale: Locale; label: strin
     <div
       role="group"
       aria-label={label}
-      className="flex items-center gap-0.5 rounded-full border border-white/80 bg-surface p-1 text-[11px] font-bold shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)]"
+      className="flex items-center gap-0.5 rounded-full border border-border bg-surface p-1 text-[11px] font-bold shadow-[0_8px_20px_-18px_rgba(21,31,24,0.5)]"
     >
       <button
         type="button"
         aria-pressed={locale === "kk"}
         onClick={() => change("kk")}
         className={`h-7 cursor-pointer rounded-full px-2.5 tracking-[0.04em] transition-colors ${
-          locale === "kk" ? "bg-primary text-accent" : "text-muted hover:text-foreground"
+          locale === "kk" ? "bg-primary text-primary-on" : "text-muted hover:text-foreground"
         }`}
       >
         ҚАЗ
@@ -32,7 +32,7 @@ export function LocaleSwitcher({ locale, label }: { locale: Locale; label: strin
         aria-pressed={locale === "ru"}
         onClick={() => change("ru")}
         className={`h-7 cursor-pointer rounded-full px-2.5 tracking-[0.04em] transition-colors ${
-          locale === "ru" ? "bg-primary text-accent" : "text-muted hover:text-foreground"
+          locale === "ru" ? "bg-primary text-primary-on" : "text-muted hover:text-foreground"
         }`}
       >
         РУС

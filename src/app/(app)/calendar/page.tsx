@@ -7,10 +7,10 @@ import { getDictionary, getLocale } from "@/lib/i18n";
 import type { Task, TaskPriority } from "@/lib/types";
 
 const priorityDot: Record<TaskPriority, string> = {
-  low: "bg-[#a8b0a4]",
-  medium: "bg-[#8fb6cc]",
-  high: "bg-[#ecc06a]",
-  urgent: "bg-[#e48d7f]",
+  low: "bg-[var(--chart-muted)]",
+  medium: "bg-[var(--chart-new)]",
+  high: "bg-[var(--chart-progress)]",
+  urgent: "bg-[var(--chart-cancelled)]",
 };
 
 function parseMonth(value: string | undefined, now: Date) {
@@ -152,7 +152,7 @@ export default async function CalendarPage({
                     <div className="mb-1 flex justify-end">
                       <span
                         className={`grid h-6 w-6 place-items-center rounded-full text-xs font-semibold ${
-                          isToday ? "bg-primary text-accent" : "text-muted"
+                          isToday ? "bg-primary text-primary-on" : "text-muted"
                         }`}
                       >
                         {day}

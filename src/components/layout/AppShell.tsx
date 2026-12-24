@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import type { Theme } from "@/lib/theme";
 import type { Profile, UserRole } from "@/lib/types";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
@@ -10,12 +11,14 @@ export function AppShell({
   children,
   dictionary,
   locale,
+  theme,
   role,
   profile,
 }: {
   children: ReactNode;
   dictionary: Dictionary;
   locale: Locale;
+  theme: Theme;
   role: UserRole;
   profile: Profile;
 }) {
@@ -33,6 +36,7 @@ export function AppShell({
         <Header
           dictionary={dictionary}
           locale={locale}
+          theme={theme}
           profile={profile}
           menuOpen={menuOpen}
           onMenuClick={() => setMenuOpen(true)}

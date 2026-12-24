@@ -11,7 +11,7 @@ const tones: Record<
     label: "text-muted",
     value: "num-dots text-foreground",
     hint: "text-muted",
-    icon: "border border-white/80 bg-white/70 text-primary",
+    icon: "border border-border bg-surface-low text-primary",
   },
   rose: {
     card: "relative overflow-hidden rounded-card border border-white/40 bg-[radial-gradient(80%_100%_at_88%_12%,#ff9dbb_0%,rgba(255,157,187,0)_55%),linear-gradient(150deg,#a82354_0%,#b32959_55%,#c03463_100%)] p-5 text-white shadow-[0_28px_50px_-30px_rgba(168,35,84,0.65)]",

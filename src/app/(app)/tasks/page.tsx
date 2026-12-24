@@ -161,7 +161,7 @@ export default async function TasksPage({
               {tasks.map((task) => {
                 const overdue = isOverdue(task.due_at, task.is_completed);
                 return (
-                  <tr key={task.id} className="transition-colors hover:bg-white/60">
+                  <tr key={task.id} className="transition-colors hover:bg-surface-high/60">
                     <td className="px-4 py-3.5 font-medium text-foreground">{task.title}</td>
                     <td className="px-4 py-3.5 text-muted">
                       {task.profiles?.full_name || task.profiles?.email || "—"}

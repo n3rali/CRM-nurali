@@ -7,12 +7,12 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     "bg-primary text-primary-foreground shadow-[0_12px_24px_-14px_rgba(29,59,42,0.85)] hover:bg-primary-hover active:translate-y-px",
   secondary:
-    "border border-border bg-surface text-foreground shadow-[0_8px_18px_-14px_rgba(21,31,24,0.45)] hover:bg-white",
-  ghost: "text-foreground/75 hover:bg-white/55 hover:text-foreground",
+    "border border-border bg-surface text-foreground shadow-[0_8px_18px_-14px_rgba(21,31,24,0.45)] hover:bg-surface-high",
+  ghost: "text-foreground/75 hover:bg-surface-high/60 hover:text-foreground",
   danger:
-    "bg-danger text-white shadow-[0_12px_24px_-14px_rgba(179,73,60,0.8)] hover:bg-danger-hover active:translate-y-px",
+    "bg-danger-solid text-danger-on shadow-[0_12px_24px_-14px_rgba(179,73,60,0.8)] hover:bg-danger-solid-hover active:translate-y-px",
   inverse:
-    "bg-white text-primary shadow-[0_10px_24px_-16px_rgba(0,0,0,0.45)] hover:bg-white/90",
+    "bg-primary-foreground text-primary shadow-[0_10px_24px_-16px_rgba(0,0,0,0.45)] hover:bg-primary-foreground/90",
 };
 
 const sizes: Record<ButtonSize, string> = {

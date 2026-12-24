@@ -55,7 +55,7 @@ function ChartCard({
           <h2 className="text-[15px] font-bold tracking-[-0.01em] text-foreground">{title}</h2>
           <p className="mt-1 text-xs font-medium text-muted">{subtitle}</p>
         </div>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/80 bg-surface-low text-primary">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border bg-surface-low text-primary">
           <Icon name={icon} className="h-4 w-4" />
         </span>
       </div>
@@ -69,6 +69,7 @@ const tooltipStyle = {
   border: "1px solid var(--border)",
   background: "var(--surface)",
   boxShadow: "0 22px 40px -24px rgba(21,31,24,0.45)",
+  color: "var(--foreground)",
   fontSize: 12,
   padding: "10px 14px",
 };

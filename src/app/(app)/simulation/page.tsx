@@ -194,7 +194,7 @@ export default async function SimulationPage() {
       />
 
       <div className="panel mb-4 flex flex-wrap items-start gap-3 rounded-card p-4 md:p-5">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-accent">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-on">
           <Icon name="simulation" className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -252,7 +252,7 @@ export default async function SimulationPage() {
             </thead>
             <tbody className="divide-y divide-border/70">
               {demoDeals.map((deal) => (
-                <tr key={deal.title} className="transition-colors hover:bg-white/60">
+                <tr key={deal.title} className="transition-colors hover:bg-surface-high/60">
                   <td className="py-3 pr-4 font-medium text-foreground">{deal.title}</td>
                   <td className="py-3 pr-4 text-muted">{deal.customer}</td>
                   <td className="py-3 pr-4 text-muted">{deal.manager}</td>
@@ -282,7 +282,7 @@ export default async function SimulationPage() {
             return (
               <section
                 key={status}
-                className="w-[230px] shrink-0 rounded-card border border-white/70 bg-white/45 p-3 xl:w-auto xl:flex-1"
+                className="w-[230px] shrink-0 rounded-card border border-border bg-surface/55 p-3 xl:w-auto xl:flex-1"
               >
                 <div className="mb-3 flex items-center justify-between gap-2 px-1 pt-1">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">

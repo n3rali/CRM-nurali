@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Icon } from "@/components/ui/Icon";
 import { getDictionary, getLocale } from "@/lib/i18n";
+import { getTheme } from "@/lib/theme";
 
 export default async function AuthLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
+  const theme = await getTheme();
   const t = getDictionary(locale);
 
   const points = [t.auth.heroPoint1, t.auth.heroPoint2, t.auth.heroPoint3];
@@ -57,7 +60,15 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
               {t.common.appName}
             </span>
           </div>
-          <LocaleSwitcher locale={locale} label={t.settings.language} />
+          <div className="flex items-center gap-2">
+            <ThemeToggle
+              theme={theme}
+              label={t.settings.theme}
+              lightLabel={t.settings.themeLight}
+              darkLabel={t.settings.themeDark}
+            />
+            <LocaleSwitcher locale={locale} label={t.settings.language} />
+          </div>
         </div>
 
         <div className="flex flex-1 items-center justify-center px-4 pb-10 md:px-8">

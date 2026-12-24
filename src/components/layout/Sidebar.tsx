@@ -81,8 +81,8 @@ export function Sidebar({
         <span
           className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors ${
             active
-              ? "border-transparent bg-primary text-accent"
-              : "border-white/80 bg-white/65 text-foreground/65 group-hover:text-foreground"
+              ? "border-transparent bg-primary text-primary-on"
+              : "border-border bg-surface-low text-foreground/65 group-hover:text-foreground"
           }`}
         >
           <Icon name={item.icon} className="h-4 w-4" />

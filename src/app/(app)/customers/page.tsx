@@ -125,7 +125,7 @@ export default async function CustomersPage({
             </thead>
             <tbody className="divide-y divide-border/70">
               {customers.map((customer) => (
-                <tr key={customer.id} className="transition-colors hover:bg-white/60">
+                <tr key={customer.id} className="transition-colors hover:bg-surface-high/60">
                   <td className="px-4 py-3.5 font-medium">
                     <Link
                       href={`/customers/${customer.id}`}

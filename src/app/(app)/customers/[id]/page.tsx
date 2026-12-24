@@ -167,7 +167,7 @@ export default async function CustomerDetailsPage({
                 </thead>
                 <tbody className="divide-y divide-border/70">
                   {deals.map((deal) => (
-                    <tr key={deal.id} className="transition-colors hover:bg-white/60">
+                    <tr key={deal.id} className="transition-colors hover:bg-surface-high/60">
                       <td className="py-3.5 pr-4 font-medium">
                         <Link
                           href={`/deals/${deal.id}/edit`}
