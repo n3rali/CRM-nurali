@@ -101,10 +101,13 @@ export default async function AdminUsersPage() {
                       )}
                     </td>
                     <td className="px-4 py-4">
-                      <div className="flex flex-col items-start gap-2">
-                        <Badge tone={item.is_active ? "success" : "danger"} dot>
-                          {item.is_active ? t.admin.active : t.admin.inactive}
-                        </Badge>
+                      <div className="flex flex-wrap items-start gap-2">
+                        {/* h-11 + pt-1 aligns the badge and h-9 action with the h-11 role select; feedback renders below via flex-col-reverse. */}
+                        <span className="inline-flex h-11 items-center">
+                          <Badge tone={item.is_active ? "success" : "danger"} dot>
+                            {item.is_active ? t.admin.active : t.admin.inactive}
+                          </Badge>
+                        </span>
                         {!isSelf && (
                           <ActionForm
                             action={toggleUserActiveAction}
@@ -112,7 +115,8 @@ export default async function AdminUsersPage() {
                             pendingLabel={t.common.saving}
                             submitVariant={item.is_active ? "danger" : "secondary"}
                             submitSize="sm"
-                            className="space-y-1"
+                            submitClassName="whitespace-nowrap"
+                            className="flex flex-col-reverse items-start gap-1 pt-1"
                           >
                             <input type="hidden" name="userId" value={item.id} />
                             <input
